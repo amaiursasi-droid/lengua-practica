@@ -118,6 +118,8 @@ section h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}
 footer{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #quiz{scroll-margin-top:12px}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.qhead .btn{flex:none;margin-top:4px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Relaciones sintagmáticas: ejercicios de tipos de sintagma y núcleos", "description": "Ejercicios de relaciones sintagmáticas: reconoce sintagmas nominales, adjetivales, adverbiales y preposicionales, sus núcleos y complementos, con corrección al momento.", "url": "https://amaiursasi-droid.github.io/lengua-practica/sintagmas.html", "inLanguage": "es", "learningResourceType": "Ejercicio", "isAccessibleForFree": true}</script>
 </head>
@@ -645,8 +647,8 @@ function draw(){
  }
  q.innerHTML=`<div class="meta"><span>Pregunta ${i+1} de ${qs.length}</span><span>Aciertos: <b>${score}</b></span></div>
  <div class="prog"><i style="width:${i/qs.length*100}%"></i></div>
- <span class="cat">${CATS[c].n}</span>${qs[i].re?' <span class="cat" style="background:var(--acc);color:#121633">Otra parecida para practicar</span>':''}
- <div class="ask">${CATS[c].ask}</div>${body}
+ <div class="qhead"><div><span class="cat">${CATS[c].n}</span>${qs[i].re?' <span class="cat" style="background:var(--acc);color:#121633">Otra parecida para practicar</span>':''}
+ <div class="ask">${CATS[c].ask}</div></div><button class="btn hid" id="nt">${i+1<qs.length?'Siguiente →':'Ver resultado'}</button></div>${body}
  <div class="fb" id="fb"></div>
  <div class="next hid" id="nx"><button class="btn" id="nb">${i+1<qs.length?'Siguiente':'Ver resultado'}</button></div>`;
 }
@@ -667,7 +669,7 @@ function answer(v){
  if(ok)h+='<p><b>Por qué:</b> '+esc(x[2])+'</p>';
  if(!ok){h+=kid(c,x,v)+similar(c,x);qs.splice(i+1,0,again(c,x))}
  $('fb').innerHTML=h;
- $('fb').classList.add('show');$('nx').classList.remove('hid');$('nb').focus();
+ $('fb').classList.add('show');$('nx').classList.remove('hid');$('nt').classList.remove('hid');$('nt').focus({preventScroll:true});
 }
 function result(){
  const p=Math.round(score/qs.length*100);
@@ -681,14 +683,14 @@ $('quiz').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.classList.contains('w'))answer(+t.dataset.k);
  else if(t.classList.contains('opt'))answer(t.dataset.v);
- else if(t.id==='nb'){i++;draw();toQ()}
+ else if(t.id==='nb'||t.id==='nt'){i++;draw();toQ()}
  else if(t.id==='again')start();
  else if(t.id==='torep')tab('r');
 });
 document.addEventListener('keydown',e=>{
  if($('vp').classList.contains('hid')||e.target.closest('.modes,.tabs'))return;
  if(!done&&/^[1-5]$/.test(e.key)){const b=document.querySelectorAll('#opts .opt')[e.key-1];if(b)answer(b.dataset.v)}
- else if(done&&e.key==='Enter'&&$('nb')&&document.activeElement!==$('nb')){e.preventDefault();i++;draw();toQ()}
+ else if(done&&e.key==='Enter'&&$('nb')&&document.activeElement!==$('nb')&&document.activeElement!==$('nt')){e.preventDefault();i++;draw();toQ()}
 });
 function bars(){
  $('bars').innerHTML=Object.entries(CATS).map(([k,v])=>{const [a,t]=st[k]||[0,0];const p=t?Math.round(a/t*100):0;

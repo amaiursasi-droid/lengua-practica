@@ -30,6 +30,8 @@ h1,h2,h3,button{font-family:Lexend,system-ui,sans-serif}h1,h2,h3{line-height:1.1
 .in{max-width:1100px;margin:0 auto}.hid{display:none!important}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.qhead .btn{flex:none;margin-top:4px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Oración simple: ejercicios de sujeto, predicado y complementos", "description": "Ejercicios para analizar la oración simple: sujeto y predicado, predicado nominal y verbal, funciones sintácticas, complementos circunstanciales y clases de oraciones.", "url": "https://amaiursasi-droid.github.io/lengua-practica/oracion.html", "inLanguage": "es", "learningResourceType": "Ejercicio", "isAccessibleForFree": true}</script>
 </head>
@@ -399,7 +401,7 @@ function draw(){
  if(i>=qs.length)return result();
  done=false;const q=qs[i],c=q.c;
  $('quiz').innerHTML=`<div class="meta"><span>Pregunta ${i+1} de ${qs.length}</span><span>Aciertos: <b>${score}</b></span></div><div class="prog"><i style="width:${i/qs.length*100}%"></i></div>
- <span class="cat">${CATS[c].n}</span><div class="ask" id="ask">${CATS[c].ask}</div>${c==='suj'?gsH(q.s)+optH(NOS):c==='ana'?gsH(q.s)+'<div id="ao"></div>':`<div class="phrase">${mk(q.txt)}</div>`+optH(CATS[c].o)}
+ <div class="qhead"><div><span class="cat">${CATS[c].n}</span><div class="ask" id="ask">${CATS[c].ask}</div></div><button class="btn hid" id="nt">${i+1<qs.length?'Siguiente →':'Ver resultado'}</button></div>${c==='suj'?gsH(q.s)+optH(NOS):c==='ana'?gsH(q.s)+'<div id="ao"></div>':`<div class="phrase">${mk(q.txt)}</div>`+optH(CATS[c].o)}
  <div class="fb hid" id="fb" aria-live="polite"></div><div class="next hid" id="nx"><button class="btn" id="nb">${i+1<qs.length?'Siguiente':'Ver resultado'}</button></div>`;
  if(c==='ana'){const V=q.s.g.findIndex(x=>x.f==='V'),S=q.s.g.findIndex(x=>x.f==='S');
   A={ph:0,V,S,rest:q.s.g.map((x,k)=>k).filter(k=>k!==V&&k!==S),bad:0,log:[]};anaStep()}
@@ -430,7 +432,7 @@ function finish(ok,h){
  const q=qs[i];done=true;if(ok)score++;else miss.push(q);
  (st[q.c]??=[0,0])[1]++;if(ok)st[q.c][0]++;ls.set('oracion-stats',st);bars();
  $('fb').innerHTML=h;$('fb').classList.remove('hid');$('nx').classList.remove('hid');
- $('nb').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'});
+ $('nt').classList.remove('hid');$('nt').focus({preventScroll:true});
 }
 const right=q=>q.c==='ana'?q.s.g.map(x=>x.w+': '+F[x.f]).join(' · '):q.c==='suj'?(NOS[q.a]||'«'+q.s.g[q.a].w+'»'):CATS[q.c].o[q.a];
 function answer(v,isG){
@@ -454,7 +456,7 @@ function result(){
  <div>${miss.length?'<h3>Para revisar</h3><ul class="miss">'+miss.map(q=>`<li><b>${mk(q.txt||q.s.s)}</b><br>${esc(right(q))}${q.why?'<br><span style="color:var(--soft)">'+esc(q.why)+'</span>':''}</li>`).join('')+'</ul>':'<p>No has fallado ninguna. Prueba ahora «Análisis completo».</p>'}</div></div>`}
 $('quiz').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.classList.contains('g'))answer(t.dataset.k,true);else if(t.classList.contains('opt'))answer(t.dataset.v,false);
- else if(t.id==='nb'){i++;draw();$('quiz').scrollIntoView({block:'nearest'});if($('quiz').getBoundingClientRect().top<0)$('quiz').scrollIntoView()}
+ else if(t.id==='nb'||t.id==='nt'){i++;draw();$('quiz').scrollIntoView({block:'nearest'});if($('quiz').getBoundingClientRect().top<0)$('quiz').scrollIntoView()}
  else if(t.id==='again')start();else if(t.id==='redo')start(miss);else if(t.id==='torep')tab('r')});
 document.addEventListener('keydown',e=>{if($('vp').classList.contains('hid')||done||!/^[1-8]$/.test(e.key))return;const b=document.querySelectorAll('#opts .opt')[e.key-1];if(b)answer(b.dataset.v,false)});
 const ml=[['mix','Mezcla de todo'],['ana','Análisis completo'],...Object.entries(CATS).filter(([k])=>k!=='ana').map(([k,v])=>[k,v.n])];

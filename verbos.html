@@ -74,7 +74,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <div class="top"><span>Qué formas pueden salir</span><span class="score" id="sc"></span></div>
 <div class="lv" id="lv"></div>
 <div class="form" id="qf"></div>
-<div class="row"><button class="tg" id="hint" aria-pressed="false">Ver infinitivo</button><span id="hv" class="meta"></span></div>
+<div class="row"><button class="tg" id="hint" aria-pressed="false">Ver infinitivo</button><span id="hv" class="meta"></span><button class="btn alt" id="nxt2" style="margin-left:auto">Siguiente verbo →</button></div>
 <ol class="steps" id="steps"></ol>
 <div id="sum" aria-live="polite"></div>
 <div class="row foot"><button class="btn" id="nxt">Siguiente verbo</button></div>
@@ -235,7 +235,8 @@ const ojo=ok?'':(OJO[k+'|'+o.t]||OJO[o.t+'|'+k]||(o.t=='imp'&&T[k][0]=='np'?'Ojo
 $('sum').innerHTML=`<div class="sum ${ok?'ok':'ko'}"><div class="msg" style="color:var(--${ok?'ok':'bad'})">${ok?'¡Correcto!':'¡Casi!'}</div><div class="res">${esc(cur.f)} = ${res}</div><div class="chain" style="margin-top:6px">${chain.map(x=>`<span>${esc(x)}</span>`).join(' → ')}</div>${okT.size>1?'<div class="ojo">Esta forma vale para más de un tiempo: todos están en verde.</div>':''}${ok?'':explain(k,o)}${ojo?`<div class="ojo"><b>${ojo}</b></div>`:''}</div>`;
 $('sc').textContent=`Aciertos: ${S.ok} de ${S.n}`;
 });
-$('nxt').addEventListener('click',()=>{newQ();const f=$('card');if(f.getBoundingClientRect().top<0)f.scrollIntoView({behavior:'smooth',block:'start'})});
+const goNext=()=>{newQ();const f=$('card');if(f.getBoundingClientRect().top<0)f.scrollIntoView({behavior:'smooth',block:'start'})};
+$('nxt').addEventListener('click',goNext);$('nxt2').addEventListener('click',goNext);
 $('hint').addEventListener('click',()=>{const on=$('hint').getAttribute('aria-pressed')!='true';$('hint').setAttribute('aria-pressed',on);$('hv').textContent=on?'Infinitivo: '+cur.v:''});
 drawLv();newQ();
 }
