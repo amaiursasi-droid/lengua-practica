@@ -71,6 +71,9 @@ main{margin-top:calc(-1 * clamp(110px,13vw,150px))}
 .fb p{margin:10px 0 0}
 .fb .tip{border-left:4px solid var(--acc);padding-left:12px}
 .fb .you{border-left:4px solid var(--ko);padding-left:12px}
+.kid{margin-top:12px;background:var(--card);border-radius:12px;padding:14px 16px}
+.kid ol{margin:8px 0 0;padding-left:22px}
+.kid li{margin:6px 0}
 .bd{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .bd span{display:grid;text-align:center;border-radius:10px;padding:6px 10px;background:var(--card);border:1.5px solid var(--line);font:500 17px Lexend,sans-serif}
 .bd small{font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
@@ -332,6 +335,81 @@ arg:'Pregúntate si el núcleo «pide» algo. «Tener miedo» → ¿a qué?: sí
 ter:'Tapa la preposición y analiza solo lo que queda: ¿cuál es su núcleo? Sustantivo → SN, adjetivo → SAdj, adverbio → SAdv, otra preposición → SPrep.'};
 function nucIdx(t,a){const c=t.split(' ');if(a==='SN')return c.indexOf('sust');if(a==='SAdj')return c.indexOf('adj');if(a==='SPrep')return c.indexOf('prep');
  const k=c.findIndex(v=>v==='prep'||v==='conj'||v==='contr');return k>0?k-1:c.lastIndexOf('adv')}
+
+// ===== Explicaciones para niños, paso a paso =====
+const KC={sust:['un nombre (sustantivo)','dice el nombre de una persona, un animal, una cosa o un lugar: perro, casa, Lucas'],
+adj:['un adjetivo','dice cómo es algo: rojo, cansado, difícil'],
+adv:['un adverbio','dice dónde, cuándo, cómo o cuánto: cerca, encima, pronto, bien, muy'],
+prep:['una preposición','es una palabrita que une: a, de, con, desde, en, para, por, hasta, hacia, tras…'],
+det:['un determinante','va delante de un nombre para presentarlo: el, la, un, este, mi, nuestro'],
+verbo:['un verbo','dice una acción: gritar, nadar, circular'],pron:['un pronombre','sustituye a un nombre: ti, él, ella'],
+conj:['una conjunción','une partes de una comparación: que, como'],contr:['una preposición pegada a un artículo','como «del» (de + el) o «al» (a + el)']};
+const NEED={SN:['un nombre','sust'],SAdj:['un adjetivo','adj'],SAdv:['un adverbio','adv'],SPrep:['una preposición, y además tendría que ir la primera y mandar en todo el grupo','prep']};
+const RK={Determinante:'va justo delante del nombre y lo presenta (el, la, un, este, mi).',
+Modificador:'va delante de la palabra importante y dice cuánto o de qué manera (muy, poco, bastante, demasiado, más).',
+Complemento:'va detrás de la palabra importante y le añade información. Casi siempre empieza por una palabrita que une, como «de» (de casa, de gritar).',
+'Núcleo':'es la palabra más importante del grupo, la que no se puede quitar.',
+'Término':'es lo que va justo detrás de una preposición para completarla (desde LA VENTANA, por LISTO).'};
+const kSteps=(t,a)=>`<div class="kid"><b>${t}</b><ol>${a.map(z=>'<li>'+z+'</li>').join('')}</ol></div>`;
+const q=w=>'«'+esc(w)+'»';
+function kid(c,x,v){
+ const ws=x[0].replace(/[\[\]]/g,'').split(' '),cs=(x[3]||'').split(' ');
+ if(c==='tipo'){
+  const k=nucIdx(x[3],x[1]),nw=ws[k],cat=cs[k];
+  const A=x[1]==='SPrep'
+   ?[`El grupo empieza por ${q(nw)}. ${q(nw)} es una preposición: ${KC.prep[1]}.`,
+     `Detrás va lo que la completa: ${q(ws.slice(k+1).join(' '))}. Las dos partes van siempre juntas.`,
+     `Cuando el grupo empieza por una preposición que manda en todo → <b>sintagma preposicional</b>.`]
+   :[`Busca la palabra más importante del grupo. Se llama <b>núcleo</b>. Truco: es la que no puedes quitar.`,
+     `En ${q(ws.join(' '))} la palabra más importante es ${q(nw)}.`,
+     `${q(nw)} es ${KC[cat][0]}: ${KC[cat][1]}.`,
+     `Si la palabra más importante es ${KC[cat][0]} → <b>${T[x[1]].n.toLowerCase()}</b>.`];
+  const nd=NEED[v],j=cs.findIndex((t,i)=>t===nd[1]&&i!==k);
+  let B=`Para que fuera ${T[v].n.toLowerCase()}, la palabra más importante tendría que ser ${nd[0]}.`;
+  if(j>=0)B+=` Es verdad que ${q(ws[j])} es ${KC[nd[1]][0]}, pero no es la palabra importante: `+(cs.slice(0,j).some(t=>t==='prep'||t==='contr')&&nd[1]!=='prep'?`va detrás de una preposición y forma parte de un trocito que solo completa a ${q(nw)}.`:nd[1]==='prep'?`está en medio y solo une ${q(nw)} con lo que va detrás.`:`solo es un ayudante de ${q(nw)}.`);
+  else if(v!=='SPrep')B+=' Y aquí no hay ninguno.';
+  return kSteps('Vamos paso a paso:',A)+`<p class="you"><b>¿Por qué no es ${T[v].n.toLowerCase()}?</b> ${B}</p>`;
+ }
+ if(c==='nuc'){
+  const w=ws[v],cat=cs[v],nw=ws[x[1]],ncat=cs[x[1]];
+  let why;
+  if(cat==='det')why=`Los determinantes solo presentan al nombre, como «el» en «el perro». Son ayudantes.`;
+  else if(cat==='adv')why=`Aquí ${q(w)} solo dice cuánto o cómo de la palabra que va a su lado. Es un ayudante.`;
+  else if(cat==='adj')why=`Aquí ${q(w)} solo dice cómo es ${q(nw)}. Es un ayudante.`;
+  else if(cat==='prep'||cat==='contr')why=`Aquí ${q(w)} está en medio y solo une palabras. No va al principio mandando en el grupo.`;
+  else if(cs.slice(0,v).some(t=>t==='prep'||t==='contr'))why=`${q(w)} está detrás de una preposición: forma parte de un trocito que solo completa a ${q(nw)}.`;
+  else why=`${q(w)} solo acompaña a ${q(nw)}.`;
+  return kSteps('Vamos paso a paso:',[
+   `Has tocado ${q(w)}. ${q(w)} es ${KC[cat]?KC[cat][0]:'una palabra'}${KC[cat]?': '+KC[cat][1]:''}.`,why,
+   `La palabra más importante es ${q(nw)}, que es ${KC[ncat][0]}. ${ncat==='prep'?'El grupo empieza por ella y manda en todo lo demás.':'Si la quitas, el grupo ya no se entiende.'}`,
+   `Truco: tapa con el dedo cada palabra, una a una. La que no puedes tapar sin que el grupo pierda su sentido es el núcleo.`]);
+ }
+ if(c==='rol'){
+  const m=(x[0].match(/\[(.+?)\]/)||[])[1]||'';
+  return kSteps('Vamos paso a paso:',[
+   `Mira la parte marcada: ${q(m)}.`,
+   `Es <b>${x[1].toLowerCase()}</b>. El ${x[1].toLowerCase()} ${RK[x[1]]}`,
+   `Tú has elegido ${v.toLowerCase()}. El ${v.toLowerCase()} ${RK[v]}`,
+   `Truco: fíjate en el sitio. Delante del nombre: determinante. Delante de un adjetivo o adverbio: modificador. Detrás, con «de»: complemento. Justo detrás de una preposición que manda en el grupo: término.`]);
+ }
+ if(c==='arg'){
+  const m=(x[0].match(/\[(.+?)\]/)||[])[1]||'',sin=x[0].replace(/\s*\[.+?\]/,'').replace(/\s+([.,])/g,'$1').replace(/,\s*,/,',');
+  return kSteps('Vamos paso a paso:',[
+   `Quita la parte marcada, ${q(m)}, y lee lo que queda: ${q(sin)}`,
+   x[1]==='arg'?`¿A que se queda incompleto? Te dan ganas de preguntar «¿de qué?», «¿a qué?» o «¿en qué?». La palabra importante lo necesita.`
+              :`¿A que se sigue entendiendo bien? Lo que has quitado era información extra, como un adorno.`,
+   x[1]==='arg'?`Cuando la palabra importante lo necesita → <b>argumental</b>.`:`Cuando es información extra que se puede quitar → <b>adjunto</b>.`,
+   `${x[2]}`]);
+ }
+ if(c==='ter'){
+  const m=(x[0].match(/\[(.+?)\]/)||[])[1]||'';
+  return kSteps('Vamos paso a paso:',[
+   `Tapa la preposición y mira solo la parte marcada: ${q(m)}.`,
+   `Busca la palabra más importante de esa parte. ${esc(x[2])}`,
+   `Recuerda: si es un nombre → SN. Si dice cómo es algo → SAdj. Si dice dónde, cuándo o cómo → SAdv. Si es otra palabrita que une → SPrep.`]);
+ }
+ return '';
+}
 function bd(p,t,n,me){const w=p.split(' '),c=t.split(' ');return '<div class="bd">'+w.map((x,k)=>`<span class="${k===n?'nu':k===me?'me':''}">${esc(x)}<small>${k===n?'núcleo · ':''}${CN[c[k]]}</small></span>`).join('')+'</div>'}
 const lab=o=>T[o]?T[o].n+' ('+o+')':(LAB[o]||o);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -473,19 +551,8 @@ function answer(v){
  let h=ok?'<b class="r">¡Correcto!</b>':'<b class="x">No es así.</b> La respuesta correcta es <b>'+esc(right)+'</b>.';
  if(c==='tipo')h+=bd(x[0],x[3],nucIdx(x[3],x[1]));
  if(c==='nuc')h+=bd(x[0],x[3],x[1],ok?-1:+v);
- h+='<p><b>Por qué:</b> '+esc(x[2])+'</p>';
- if(!ok){
-  let y;
-  if(c==='nuc'){const w=x[0].split(' ')[v],cat=x[3].split(' ')[v];y=(NOT[cat]||(w=>`«${w}» forma parte de un complemento, no es la palabra central.`))(w)}
-  else{y='Recuerda: '+DEF[v];
-   if(c==='tipo'){const k=nucIdx(x[3],x[1]);y+=' Aquí la palabra central, «'+x[0].split(' ')[k]+'», es '+(x[1]==='SPrep'?'una preposición seguida de su término':'un '+CN[x[3].split(' ')[k]])+'.'
-   const cc={SN:'sust',SAdj:'adj',SAdv:'adv',SPrep:'prep'}[v],ws=x[0].split(' '),cs=x[3].split(' '),j=cs.findIndex((t,q)=>t===cc&&q!==k);
-   if(j>=0&&NOT[cc])y+=' Es verdad que '+NOT[cc](ws[j]).replace(/^«/,'«')+' Por eso no decide el tipo de sintagma: lo decide el núcleo.'}
-  }
-  h+='<p class="you"><b>Has elegido '+esc(c==='nuc'?'«'+x[0].split(' ')[v]+'»':lab(v))+'.</b> '+esc(y)+'</p>';
-  if(c!=='nuc'&&c!=='tipo')h+='<p><b>La correcta es '+esc(lab(x[1]))+'.</b> '+esc(DEF[x[1]].charAt(0).toUpperCase()+DEF[x[1]].slice(1))+'</p>';
-  h+='<p class="tip"><b>Truco:</b> '+esc(TIP[c])+'</p>';
- }
+ if(ok)h+='<p><b>Por qué:</b> '+esc(x[2])+'</p>';
+ if(!ok)h+=kid(c,x,v);
  $('fb').innerHTML=h;
  $('fb').classList.add('show');$('nx').classList.remove('hid');$('nb').focus();
 }
