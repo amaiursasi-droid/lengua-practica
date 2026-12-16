@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practica relaciones sintagmáticas</title>
+<meta name="claude:search" content="Web de práctica para el tema de las relaciones sintagmáticas: tipos de sintagma (nominal, adjetival, adverbial y preposicional), núcleos, elementos del sintagma, complementos argumentales y adjuntos y término de la preposición. Se responde a rondas de diez preguntas con corrección y explicación inmediata, y hay un resumen de repaso. Parecido a un cuestionario o fichas de gramática española.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#121633,#eef0fb);--soft:light-dark(#545a7a,#aab0d0);
+--band:light-dark(#2340c8,#16215e);--card:light-dark(#ffffff,#18204a);--line:light-dark(#dfe2f0,#2c3670);
+--chip:light-dark(#eef0fb,#222c62);--acc:#ffc928;
+--sn:light-dark(#2340c8,#7f97ff);--sadj:light-dark(#d4481f,#ff8a5c);--sadv:light-dark(#7b2fd6,#c39bff);--sprep:light-dark(#0b8a78,#45d1bb);
+--ok:light-dark(#0b8a50,#4fd98f);--ko:light-dark(#c8243a,#ff6b7e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+header{background:var(--band);color:#fff;padding-bottom:clamp(120px,14vw,170px)!important}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+header p{margin:10px 0 0;max-width:60ch;color:#dfe5ff}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:5px;border-radius:999px}
+.tabs button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;font:600 15px Lexend,sans-serif;color:#fff;min-height:24px}
+.tabs button[aria-selected=true]{background:#fff;color:#2340c8}
+button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.modes button{border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:9px 15px;font:500 15px Lexend,sans-serif;cursor:pointer;min-height:44px}
+.modes button.on{background:var(--acc);border-color:var(--acc);color:#121633}
+main{margin-top:calc(-1 * clamp(110px,13vw,150px))}
+.card{background:var(--card);border-radius:22px;box-shadow:0 18px 50px rgba(10,20,80,.18);border:1px solid var(--line);padding:clamp(20px,4vw,44px)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+.prog{height:8px;background:var(--chip);border-radius:9px;overflow:hidden;margin:12px 0 26px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.cat{display:inline-block;font:600 13px Lexend,sans-serif;padding:5px 10px;border-radius:7px;background:var(--chip);color:var(--ink)}
+.ask{font:600 clamp(19px,2.4vw,23px)/1.3 Lexend,sans-serif;margin:16px 0 8px}
+.phrase{font:500 clamp(26px,4.4vw,42px)/1.35 Lexend,sans-serif;margin:18px 0 26px;padding:22px 0;border-block:1.5px dashed var(--line)}
+.phrase mark{background:none;color:inherit;border-bottom:4px solid var(--acc);padding:0 2px}
+.phrase .w{display:inline-block;margin:4px 3px;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:4px 14px;font:inherit;cursor:pointer;min-height:44px}
+.phrase .w:hover:not(:disabled){border-color:var(--sn)}
+.phrase .w:disabled{cursor:default}
+.w.ok{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 16%,transparent)!important}
+.w.ko{border-color:var(--ko)!important;background:color-mix(in srgb,var(--ko) 14%,transparent)!important}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;font:600 16px Lexend,sans-serif;cursor:pointer;min-height:56px}
+.opt:hover:not(:disabled){border-color:var(--c,var(--sn))}
+.opt kbd{font:600 13px Lexend,sans-serif;width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:var(--chip);color:var(--soft);flex:none}
+.opt .sw{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.ok{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.ko{opacity:1;border-color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,transparent)}
+.fb{margin-top:22px;border-radius:14px;padding:16px 18px;display:none;background:var(--chip)}
+.fb.show{display:block}
+.fb b{font-family:Lexend,sans-serif}
+.fb .r{color:var(--ok)}.fb .x{color:var(--ko)}
+.fb p{margin:6px 0 0}
+.fb p{margin:10px 0 0}
+.fb .tip{border-left:4px solid var(--acc);padding-left:12px}
+.fb .you{border-left:4px solid var(--ko);padding-left:12px}
+.bd{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.bd span{display:grid;text-align:center;border-radius:10px;padding:6px 10px;background:var(--card);border:1.5px solid var(--line);font:500 17px Lexend,sans-serif}
+.bd small{font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+.bd span.nu{border-color:var(--acc);box-shadow:inset 0 -4px 0 var(--acc)}
+.bd span.me{border-color:var(--ko)}
+.next{margin-top:18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 22px;font:600 16px Lexend,sans-serif;cursor:pointer;min-height:48px;background:var(--band);color:#fff}
+:root .btn{background:light-dark(#2340c8,#7f97ff);color:light-dark(#fff,#0c1230)}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.big{font:700 clamp(56px,10vw,96px)/1 Lexend,sans-serif}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}}
+.miss{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.miss li{background:var(--chip);border-radius:10px;padding:10px 14px;font-size:15px}
+section h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar .t{grid-column:1/-1}}
+.bar .tr{height:14px;border-radius:9px;background:var(--chip);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--sn);border-radius:9px}
+.bar .n{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.ty{border-radius:16px;padding:20px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.ty h3{font-size:20px;color:var(--c)}
+.ty .ex{font:500 21px Lexend,sans-serif;margin:12px 0 6px}
+.ty .ex u{text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:5px}
+.ty ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.ty li{margin:4px 0}
+.steps{display:grid;gap:8px;margin:0 0 30px}
+.st{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.st span{background:var(--chip);border-radius:8px;padding:6px 10px;font:500 16px Lexend,sans-serif}
+.st span.new{background:var(--acc);color:#121633}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+.cmp div{background:var(--chip);border-radius:16px;padding:20px}
+.cmp h3{font-size:19px;margin-bottom:8px}
+.cmp p{margin:0 0 8px}
+.hid{display:none!important}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <div class="top">
+   <div>
+    <h1>Relaciones sintagmáticas</h1>
+    <p>Practica el Tema 3: tipos de sintagma, núcleos, elementos del sintagma, complementos argumentales y adjuntos.</p>
+   </div>
+   <div class="tabs" role="tablist">
+    <button role="tab" id="tab-p" aria-selected="true">Practicar</button>
+    <button role="tab" id="tab-r" aria-selected="false">Repaso</button>
+   </div>
+  </div>
+  <div class="modes" id="modes"></div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="in" id="vp">
+  <div class="card" id="quiz"></div>
+  <section style="margin-top:48px">
+   <div class="top" style="align-items:center;margin-bottom:18px"><h2 style="margin:0">Tu progreso</h2><button class="btn ghost" id="reset">Borrar progreso</button></div>
+   <div class="bars" id="bars"></div>
+   <p style="color:var(--soft);font-size:14px;margin-top:14px">Aciertos acumulados en este navegador.</p>
+  </section>
+ </div>
+
+ <div class="in hid" id="vr">
+  <div class="card">
+   <h2 style="font-size:clamp(26px,3.4vw,34px)">El núcleo decide el tipo de sintagma</h2>
+   <p style="max-width:66ch">Una <b>relación sintagmática</b> es la que establece un elemento de la oración con las demás palabras presentes en ella. Un <b>sintagma</b> es una palabra o grupo de palabras que se organiza alrededor de un <b>núcleo</b> y desempeña una misma función sintáctica.</p>
+   <h3 style="font-size:18px;margin:26px 0 12px">Combinación progresiva</h3>
+   <div class="steps" id="steps"></div>
+   <div class="types" id="types"></div>
+   <div class="cmp">
+    <div><h3 style="color:var(--sn)">Complemento argumental</h3><p>Es necesario para completar el significado del núcleo, aunque puede sobreentenderse por el contexto.</p><p><i>Interrumpió la lectura <u>(del libro)</u></i> · <i>cansado <u>de gritar</u></i> · <i>miedo <u>a la derrota</u></i> · <i>hablar <u>de ese tema</u></i> · <i>paralelo <u>al río</u></i></p></div>
+    <div><h3 style="color:var(--sadj)">Complemento adjunto</h3><p>Añade información que el núcleo no exige. Puede ser clasificativo, especificativo, explicativo o circunstancial.</p><p><i>la lectura de un libro <u>por la mañana</u></i> · <i>lleno <u>hasta la mitad</u></i> · <i>libros <u>de matemáticas</u></i> · <i>las noticias <u>de la radio</u></i> · <i>llega <u>con amigos</u></i></p></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<footer class="band"><div class="in">Basado en el resumen del Tema 3, «Las relaciones sintagmáticas». Atajos: teclas 1–5 para responder, Intro para seguir.</div></footer>
+
+<script>
+{
+const T={SN:{n:'Sintagma nominal',c:'--sn'},SAdj:{n:'Sintagma adjetival',c:'--sadj'},SAdv:{n:'Sintagma adverbial',c:'--sadv'},SPrep:{n:'Sintagma preposicional',c:'--sprep'}};
+const CATS={
+ tipo:{n:'Tipo de sintagma',ask:'¿Qué tipo de sintagma es?'},
+ nuc:{n:'Encuentra el núcleo',ask:'Toca la palabra que es el núcleo.'},
+ rol:{n:'Elementos del sintagma',ask:'¿Qué papel cumple la parte marcada?'},
+ arg:{n:'Argumental o adjunto',ask:'El complemento marcado, ¿es argumental o adjunto?'},
+ ter:{n:'Término de la preposición',ask:'¿Qué tipo de sintagma es el término marcado?'}
+};
+// [frase, respuesta, explicación]
+const D={
+tipo:[
+['El perro noble','SN','El núcleo es «perro», un sustantivo.','det sust adj'],
+['muy cansado','SAdj','El núcleo es «cansado», un adjetivo; «muy» es un intensificador.','adv adj'],
+['muy cerca de casa','SAdv','El núcleo es «cerca», un adverbio; «muy» lo modifica y «de casa» lo complementa.','adv adv prep sust'],
+['desde la ventana','SPrep','Preposición «desde» + término obligatorio «la ventana».','prep det sust'],
+['demasiado difícil','SAdj','El núcleo es «difícil» (adjetivo); «demasiado» es modificador de grado.','adv adj'],
+['este libro de matemáticas','SN','El núcleo es «libro», un sustantivo, con determinante y complemento.','det sust prep sust'],
+['cansado de gritar','SAdj','El núcleo es «cansado»; «de gritar» es su complemento argumental.','adj prep verbo'],
+['más tarde que ayer','SAdv','El núcleo es «tarde», un adverbio con cuantificador comparativo.','adv adv conj adv'],
+['por listo','SPrep','Preposición «por» + término «listo» (un sintagma adjetival).','prep adj'],
+['la casa de mi abuela','SN','El núcleo es «casa»; «de mi abuela» es un SPrep que lo complementa.','det sust prep det sust'],
+['lleno hasta la mitad','SAdj','El núcleo es «lleno», adjetivo; «hasta la mitad» es complemento adjunto.','adj prep det sust'],
+['hasta pronto','SPrep','Preposición «hasta» + término «pronto» (un sintagma adverbial).','prep adv'],
+['bastante lejos de aquí','SAdv','El núcleo es «lejos», adverbio de lugar, con cuantificador y complemento.','adv adv prep adv'],
+['mi hermano Pedro','SN','El núcleo es «hermano»; «Pedro» es otro SN que lo acompaña.','det sust sust'],
+['válido para circular','SAdj','El núcleo es «válido»; «para circular» es complemento argumental.','adj prep verbo'],
+['tras de ti','SPrep','Preposición «tras» + término «de ti», que es a su vez un SPrep.','prep prep pron'],
+['demasiado pronto','SAdv','El núcleo es «pronto», un adverbio de tiempo modificado por «demasiado».','adv adv'],
+['el miedo a la derrota','SN','El núcleo es «miedo», un sustantivo; «a la derrota» es su complemento argumental.','det sust prep det sust'],
+['paralelo al río','SAdj','El núcleo es «paralelo», un adjetivo; «al río» es complemento argumental.','adj contr sust'],
+['con sus amigos','SPrep','Preposición «con» + término «sus amigos» (SN).','prep det sust'],
+['cerca de casa','SAdv','El núcleo es «cerca», adverbio de lugar; «de casa» es su complemento.','adv prep sust'],
+['Lucas','SN','Un sintagma puede ser una sola palabra: el sustantivo «Lucas» es el núcleo.','sust'],
+['poco amable','SAdj','El núcleo es «amable», adjetivo; «poco» es intensificador.','adv adj'],
+['exactamente por ese motivo','SPrep','SPrep con un adverbio de aproximación («exactamente») delante de la preposición «por».','adv prep det sust'],
+['lamentablemente cotidiana','SAdj','El núcleo es «cotidiana» (adjetivo); «lamentablemente» es un adverbio de modalidad.','adv adj'],
+['muy bien','SAdv','El núcleo es «bien», adverbio de modo; «muy» es cuantificador de grado.','adv adv'],
+['aquellos niños cansados','SN','El núcleo es «niños»; «aquellos» es determinante y «cansados», un SAdj.','det sust adj'],
+['hacia la izquierda','SPrep','Preposición «hacia» + término «la izquierda» (SN).','prep det sust']
+],
+nuc:[
+['El perro noble',1,'«perro» es el sustantivo: núcleo del SN.','det sust adj'],
+['muy cansado',1,'«cansado» es el adjetivo: núcleo del SAdj.','adv adj'],
+['muy cerca de casa',1,'«cerca» es el núcleo adverbial; «muy» lo modifica y «de casa» lo complementa.','adv adv prep sust'],
+['desde la ventana',0,'En el SPrep el elemento central es la preposición «desde», seguida de su término.','prep det sust'],
+['este libro de matemáticas',1,'«libro» es el sustantivo núcleo; «matemáticas» está dentro del SPrep complemento.','det sust prep sust'],
+['demasiado difícil',1,'«difícil» es el adjetivo núcleo; «demasiado» es modificador de grado.','adv adj'],
+['cansado de gritar',0,'«cansado» es el núcleo; «de gritar» lo complementa.','adj prep verbo'],
+['más tarde que ayer',1,'«tarde» es el adverbio núcleo; «más… que ayer» expresa la comparación.','adv adv conj adv'],
+['la casa de mi abuela',1,'«casa» es el núcleo; «abuela» es término de la preposición «de», no núcleo del SN.','det sust prep det sust'],
+['lleno hasta la mitad',0,'«lleno» es el adjetivo núcleo; «hasta la mitad» es complemento adjunto.','adj prep det sust'],
+['con sus amigos del barrio',0,'La preposición «con» organiza el SPrep; «sus amigos del barrio» es su término.','prep det sust contr sust'],
+['el miedo a la derrota',1,'«miedo» es el núcleo; «a la derrota» es complemento argumental.','det sust prep det sust'],
+['bastante lejos de aquí',1,'«lejos» es el adverbio núcleo.','adv adv prep adv'],
+['aquellos niños cansados',1,'«niños» es el sustantivo núcleo; «cansados» es un SAdj que lo acompaña.','det sust adj'],
+['tras de ti',0,'«tras» es la preposición que organiza el sintagma; «de ti» es su término.','prep prep pron'],
+['válido para circular',0,'«válido» es el adjetivo núcleo.','adj prep verbo'],
+['mi hermano Pedro',1,'«hermano» es el núcleo; «Pedro» es un SN que lo acompaña.','det sust sust'],
+['una situación lamentablemente cotidiana',1,'«situación» es el sustantivo núcleo; «lamentablemente cotidiana» es un SAdj.','det sust adv adj'],
+['lamentablemente cotidiana',1,'«cotidiana» es el adjetivo núcleo; «lamentablemente» es adverbio de modalidad.','adv adj'],
+['muy lejos del colegio',1,'«lejos» es el adverbio núcleo; «del colegio» lo complementa.','adv adv contr sust'],
+['bastante orgulloso de su hija',1,'«orgulloso» es el adjetivo núcleo.','adv adj prep det sust'],
+['las noticias de la radio',1,'«noticias» es el núcleo; «de la radio» es complemento especificativo.','det sust prep det sust']
+],
+rol:[
+['[El] perro noble','Determinante','«El» es un determinante que acompaña al núcleo «perro».'],
+['[este] perro','Determinante','«este» es un determinante (adjetivo determinativo) del núcleo «perro».'],
+['[muy] cansado','Modificador','«muy» es un intensificador: se coloca delante del adjetivo e indica grado.'],
+['situación [lamentablemente] cotidiana','Modificador','«lamentablemente» es un adverbio de modalidad: indica la actitud del hablante.'],
+['cansado [de gritar]','Complemento','«de gritar» es complemento argumental del adjetivo.'],
+['[muy] cerca de casa','Modificador','«muy» es cuantificador de grado del adverbio «cerca».'],
+['muy cerca [de casa]','Complemento','«de casa» es un SPrep que complementa al adverbio.'],
+['muy [cerca] de casa','Núcleo','«cerca» es el adverbio en torno al que se organiza el sintagma.'],
+['[demasiado] difícil','Modificador','«demasiado» es modificador de grado del adjetivo «difícil».'],
+['lleno [hasta la mitad]','Complemento','«hasta la mitad» es un complemento adjunto del adjetivo.'],
+['El perro [de Luis]','Complemento','«de Luis» es un SPrep que complementa al sustantivo.'],
+['[más] tarde que ayer','Modificador','«más» es un cuantificador comparativo del adverbio «tarde».'],
+['[bastante] orgulloso','Modificador','«bastante» es un intensificador del adjetivo.'],
+['[desde] la ventana','Núcleo','La preposición «desde» es el elemento que organiza el SPrep.'],
+['desde [la ventana]','Término','«la ventana» es el término obligatorio de la preposición.'],
+['pasar por [listo]','Término','«listo» (SAdj) es el término de la preposición «por».'],
+['[aquellos] niños','Determinante','«aquellos» es un determinante demostrativo.'],
+['el miedo [a la derrota]','Complemento','«a la derrota» completa el significado de «miedo» (argumental).'],
+['El [perro] Lucas','Núcleo','«perro» es el núcleo; «Lucas» es un SN que lo acompaña.'],
+['válido [para circular]','Complemento','«para circular» es complemento argumental del adjetivo «válido».'],
+['hasta [pronto]','Término','«pronto» es un SAdv que hace de término de «hasta».']
+],
+arg:[
+['Interrumpió la lectura [del libro].','arg','Completa el significado de «lectura» (se lee algo), aunque podría sobreentenderse.'],
+['la lectura de un libro [por la mañana]','adj','Información circunstancial (tiempo) que «lectura» no exige.'],
+['Estaba cansado [de gritar].','arg','Completa el significado del adjetivo «cansado».'],
+['Es un carné válido [para circular].','arg','Completa el significado de «válido».'],
+['El vaso está lleno [hasta la mitad].','adj','Añade información que el adjetivo «lleno» no requiere.'],
+['Quiero hablar [de ese tema].','arg','Complemento argumental asociado al verbo «hablar».'],
+['Sentía miedo [a la derrota].','arg','Argumental asociado al sustantivo «miedo»: se tiene miedo a algo.'],
+['Hay un camino paralelo [al río].','arg','Argumental del adjetivo «paralelo»: se es paralelo a algo.'],
+['Compré dos libros [de matemáticas].','adj','Adjunto clasificativo: indica la clase de libro.'],
+['Escuchamos las noticias [de la radio].','adj','Adjunto especificativo: concreta de qué noticias se habla.'],
+['Siempre llega [con amigos].','adj','Adjunto circunstancial: añade compañía, no la exige el verbo.'],
+['Está orgulloso [de su hija].','arg','Completa el significado de «orgulloso».'],
+['Me gustan los libros [rojos].','adj','Adjunto especificativo: selecciona unos libros entre otros.'],
+['Los niños, [cansados], se retiraron.','adj','Adjunto explicativo: va entre comas y añade información.'],
+['Esperamos la llegada [del tren].','arg','Completa el significado de «llegada»: llega algo o alguien.'],
+['Tomamos un café [por la tarde].','adj','Información circunstancial de tiempo.'],
+['Es una casa [con jardín].','adj','Añade una característica que «casa» no exige.'],
+['Tiene ganas [de jugar].','arg','«ganas» pide un complemento: se tienen ganas de algo.'],
+['Confío [en mis amigos].','arg','«confiar» pide un complemento: se confía en alguien.'],
+['Se acuerda [de su infancia].','arg','«acordarse» exige un complemento: uno se acuerda de algo.'],
+['Estudia [por las noches].','adj','Información circunstancial de tiempo que el verbo no exige.'],
+['Hay falta [de agua].','arg','«falta» pide decir de qué: falta de algo.'],
+['Lleva un vestido [de seda].','adj','Adjunto clasificativo: indica el material, no lo exige «vestido».'],
+['Es aficionado [al cine].','arg','«aficionado» pide un complemento: se es aficionado a algo.'],
+['Desayuna [en la cocina].','adj','Circunstancial de lugar: «desayunar» no lo necesita.'],
+['Juega [con su perro].','adj','Circunstancial de compañía: información añadida.'],
+['Vimos la destrucción [de la ciudad].','arg','«destrucción» viene de «destruir»: se destruye algo, y ese algo lo pide el núcleo.'],
+['Lo hizo [con mucho cuidado].','adj','Circunstancial de modo: información extra.'],
+['Compramos una mesa [de madera].','adj','Adjunto clasificativo: indica el material.'],
+['Todo depende [de ti].','arg','«depender» exige un complemento: se depende de algo o de alguien.'],
+['Llegaron [después de la cena].','adj','Circunstancial de tiempo.'],
+['Siente amor [a la música].','arg','«amor» pide a qué o a quién: amor a algo.'],
+['Leo [antes de dormir].','adj','Circunstancial de tiempo: «leer» no lo necesita.'],
+['Preocupa la subida [de los precios].','arg','«subida» viene de «subir»: suben los precios; el núcleo lo pide.'],
+['Perdió el bolso [de piel].','adj','Adjunto clasificativo: indica el material.'],
+['Se queja [del ruido].','arg','«quejarse» exige decir de qué.'],
+['Trabaja [en verano].','adj','Circunstancial de tiempo.'],
+['Saludé a los alumnos [de primero].','adj','Adjunto especificativo: concreta de qué alumnos se habla.'],
+['Insistió [en su idea].','arg','«insistir» exige un complemento: se insiste en algo.'],
+['Cenamos [a las nueve].','adj','Circunstancial de tiempo.'],
+['Es capaz [de ganar].','arg','«capaz» pide un complemento: se es capaz de algo.'],
+['Vino el profesor [con gafas].','adj','Adjunto especificativo: distingue a qué profesor nos referimos.'],
+['Está harta [de esperar].','arg','«harta» pide de qué: se está harto de algo.'],
+['Paseamos [por la tarde].','adj','Circunstancial de tiempo.'],
+['Tengo la certeza [de su inocencia].','arg','«certeza» pide de qué: certeza de algo.']
+],
+ter:[
+['desde [la ventana]','SN','El término es un SN cuyo núcleo es «ventana».'],
+['pasar por [listo]','SAdj','El término es un SAdj cuyo núcleo es «listo».'],
+['hasta [pronto]','SAdv','El término es un SAdv cuyo núcleo es «pronto».'],
+['tras [de ti]','SPrep','El término es otro SPrep: «de» + «ti».'],
+['con [sus amigos]','SN','El término es un SN cuyo núcleo es «amigos».'],
+['de [muy lejos]','SAdv','El término es un SAdv: «lejos» modificado por «muy».'],
+['por [tonto]','SAdj','El término es un SAdj cuyo núcleo es «tonto».'],
+['desde [detrás de la puerta]','SAdv','El término es un SAdv con núcleo «detrás» y complemento «de la puerta».'],
+['de [entre los árboles]','SPrep','El término es otro SPrep encabezado por «entre».'],
+['hacia [la izquierda]','SN','El término es un SN cuyo núcleo es «izquierda».'],
+['desde [ayer]','SAdv','«ayer» es un adverbio: el término es un SAdv.'],
+['para [siempre]','SAdv','«siempre» es un adverbio de tiempo: el término es un SAdv.'],
+['de [mi abuela]','SN','El término es un SN cuyo núcleo es «abuela».'],
+['lo tienen por [muy trabajador]','SAdj','El término es un SAdj: «trabajador» con el intensificador «muy».']
+]};
+const OPTS={tipo:['SN','SAdj','SAdv','SPrep'],ter:['SN','SAdj','SAdv','SPrep'],rol:['Determinante','Modificador','Complemento','Núcleo','Término'],arg:['arg','adj']};
+const LAB={arg:'Argumental',adj:'Adjunto'};
+const CN={det:'determinante',sust:'sustantivo',adj:'adjetivo',adv:'adverbio',prep:'preposición',verbo:'verbo',pron:'pronombre',conj:'conjunción',contr:'prep. + artículo'};
+const DEF={SN:'un SN tiene como núcleo un sustantivo (perro, casa, Lucas).',SAdj:'un SAdj tiene como núcleo un adjetivo (cansado, difícil, válido).',SAdv:'un SAdv tiene como núcleo un adverbio (cerca, tarde, pronto, bien).',SPrep:'un SPrep lo organiza una preposición (de, desde, con, por, hasta, tras, hacia…) seguida de su término.',
+Determinante:'el determinante acompaña al sustantivo y lo presenta: el, este, mi, aquellos. Solo aparece en el SN.',
+Modificador:'el modificador va delante del núcleo e indica grado (muy, poco, bastante, demasiado, más) o la actitud del hablante (lamentablemente).',
+Complemento:'el complemento va detrás del núcleo y completa o amplía su significado; muchas veces es un SPrep (de casa, de gritar).',
+'Núcleo':'el núcleo es la palabra central, la que da nombre al sintagma; en un SPrep es la preposición.',
+'Término':'el término es lo que va justo detrás de la preposición dentro de un SPrep, y no se puede quitar.',
+arg:'el argumental lo «pide» el núcleo para completar su significado (cansado de algo, miedo a algo, hablar de algo).',
+adj:'el adjunto añade información extra (tiempo, lugar, compañía, clase de cosa…) que el núcleo no necesita.'};
+const NOT={det:w=>`«${w}» es un determinante: acompaña al núcleo y lo presenta, pero nunca es el núcleo.`,
+adv:w=>`«${w}» es un adverbio que aquí solo modifica a otra palabra (indica grado, comparación o la actitud del hablante).`,
+adj:w=>`«${w}» es un adjetivo, pero aquí solo acompaña al sustantivo: forma un SAdj dentro del sintagma.`,
+sust:w=>`«${w}» es un sustantivo, pero no es la palabra central: va dentro de un complemento (detrás de una preposición) o acompaña al núcleo.`,
+prep:w=>`«${w}» es una preposición que introduce un complemento. Solo es el núcleo cuando es ella la que organiza todo el grupo (desde la ventana).`};
+const TIP={tipo:'Busca la palabra que no se puede quitar y mira su categoría: sustantivo → SN, adjetivo → SAdj, adverbio → SAdv. Si el grupo lo organiza una preposición con su término, es SPrep. Las palabras de delante (muy, el, este…) casi nunca son el núcleo.',
+nuc:'Quita palabras una a una: el núcleo es la que no puedes eliminar sin que el grupo cambie de tipo. Los determinantes y los intensificadores van delante; los complementos, detrás y casi siempre con preposición.',
+rol:'Fíjate en la posición: delante del núcleo van determinantes (con sustantivos) y modificadores (con adjetivos y adverbios); detrás, los complementos. Tras una preposición, lo que sigue es su término.',
+arg:'Pregúntate si el núcleo «pide» algo. «Tener miedo» → ¿a qué?: sí lo pide, es argumental. «Tomar un café» → ¿cuándo?: no lo pide, es adjunto. Los adjuntos suelen indicar tiempo, lugar, compañía o clase.',
+ter:'Tapa la preposición y analiza solo lo que queda: ¿cuál es su núcleo? Sustantivo → SN, adjetivo → SAdj, adverbio → SAdv, otra preposición → SPrep.'};
+function nucIdx(t,a){const c=t.split(' ');if(a==='SN')return c.indexOf('sust');if(a==='SAdj')return c.indexOf('adj');if(a==='SPrep')return c.indexOf('prep');
+ const k=c.findIndex(v=>v==='prep'||v==='conj'||v==='contr');return k>0?k-1:c.lastIndexOf('adv')}
+function bd(p,t,n,me){const w=p.split(' '),c=t.split(' ');return '<div class="bd">'+w.map((x,k)=>`<span class="${k===n?'nu':k===me?'me':''}">${esc(x)}<small>${k===n?'núcleo · ':''}${CN[c[k]]}</small></span>`).join('')+'</div>'}
+const lab=o=>T[o]?T[o].n+' ('+o+')':(LAB[o]||o);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk=s=>esc(s).replace(/\[(.+?)\]/,'<mark>$1</mark>');
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+
+// ===== Generador de frases nuevas =====
+const pick=a=>a[Math.random()*a.length|0];
+const NM=['perro','libro','coche','árbol','jardín','vecino','abrigo','pueblo','cuaderno','gato','parque','balón','sofá','museo','tren','castillo','barco','paraguas'];
+const NF=['casa','mesa','ventana','ciudad','calle','montaña','bicicleta','camisa','puerta','playa','carta','escuela','plaza','cocina','maleta','lámpara','granja'];
+const DM=['el','este','mi','aquel','un','ese','nuestro','su'],DF=['la','esta','mi','aquella','una','esa','nuestra','su'];
+const AD=[['rojo','roja'],['pequeño','pequeña'],['viejo','vieja'],['nuevo','nueva'],['bonito','bonita'],['grande','grande'],['antiguo','antigua'],['limpio','limpia'],['precioso','preciosa'],['oscuro','oscura'],['blanco','blanca']];
+const INT=['muy','bastante','demasiado','poco','tan'];
+const PROP=['Marta','Lucas','Valencia','Andrés','Lucía','Sevilla','Irene','Bilbao'];
+const APOS=[['el','río','Ebro'],['mi','primo','Javier'],['la','profesora','Ana'],['el','monte','Teide'],['mi','amiga','Clara'],['el','pintor','Goya'],['la','gata','Luna']];
+const ADJ1=['cansado','feliz','tranquilo','difícil','amable','listo','rápido','caro','alto','tímido','alegre','nervioso','tranquila','cariñosa','fuerte'];
+const ADJC=[['harto','de','esperar','verbo'],['contento','con','el regalo','det sust'],['seguro','de','su respuesta','det sust'],['capaz','de','ganar','verbo'],['fiel','a','sus amigos','det sust'],['lleno','de','agua','sust'],['rico','en','vitaminas','sust'],['orgulloso','de','su equipo','det sust'],['apto','para','nadar','verbo'],['cansado','de','correr','verbo'],['preocupado','por','el examen','det sust'],['dispuesto','a','ayudar','verbo'],['experto','en','dinosaurios','sust'],['enfadado','con','su hermano','det sust'],['acostumbrado','a','madrugar','verbo'],['aficionado','a','la lectura','det sust'],['satisfecho','con','su trabajo','det sust'],['digno','de','admiración','sust']];
+const ADVL=['cerca','lejos','delante','detrás','dentro','fuera','alrededor','encima','debajo'];
+const PLM=['parque','castillo','museo','pueblo','jardín','colegio','río'],PLF=['casa','ciudad','escuela','plaza','granja','iglesia'];
+const OBM=['sofá','armario','puente','árbol'],OBF=['mesa','cama','silla','alfombra'];
+const place=a=>{const o=a==='encima'||a==='debajo';const f=Math.random()<.5;const n=f?pick(o?OBF:PLF):pick(o?OBM:PLM);return {s:pick(f?['la','esta','mi','aquella','nuestra']:['el','este','mi','aquel','nuestro'])+' '+n,t:'det sust'}};
+const ADVM=['despacio','deprisa','bien','mal','pronto','tarde','temprano','cerca','lejos'];
+const COMPV=[['más','tarde','que ayer','conj adv'],['menos','lejos','que antes','conj adv'],['más','temprano','que nunca','conj adv'],['más','cerca','que ayer','conj adv'],['tan','pronto','como pudo','conj verbo'],['más','despacio','que tú','conj pron']];
+const PR=['desde','hacia','con','sin','para','por','hasta','sobre','bajo','en','contra','tras','de','a'];
+const PADV=[['desde','ayer'],['hasta','mañana'],['por','aquí'],['de','lejos'],['hasta','luego'],['desde','aquí'],['para','siempre'],['hacia','arriba'],['por','dentro'],['de','cerca'],['hasta','tarde'],['desde','abajo'],['hacia','atrás']];
+const PADJ=[['pasa por','listo'],['lo dieron por','perdido'],['lo tienen por','valiente'],['lo tomaron por','tonto'],['la tienen por','lista'],['lo dan por','bueno'],['la dieron por','muerta']];
+const PSP=[['de','entre las nubes','prep det sust','entre'],['por','entre los árboles','prep det sust','entre'],['de','entre las ramas','prep det sust','entre'],['para','con sus amigos','prep det sust','con'],['tras','de ti','prep pron','de'],['por','entre las rocas','prep det sust','entre'],['de','entre sus cosas','prep det sust','entre']];
+const W=(str,tags)=>{const w=str.split(' '),t=tags.split(' ');const o=[];for(let k=0;k<w.length;k++){if((w[k]==='de'||w[k]==='a')&&w[k+1]==='el'&&t[k+1]==='det'){o.push([w[k]==='de'?'del':'al','contr']);k++}else o.push([w[k],t[k]])}return o};
+const S=(str,tags,r,d)=>({w:W(str,tags),r,d});
+const tx=g=>g.w.map(x=>x[0]).join(' ');
+const noun=()=>Math.random()<.5?{n:pick(NM),g:0}:{n:pick(NF),g:1};
+const det=g=>pick(g?DF:DM);
+const sn=()=>{const a=noun();return {s:det(a.g)+' '+a.n,t:'det sust',n:a.n,g:a.g}};
+function gSN(){
+ const a=noun(),d=det(a.g),v=Math.random()*5|0,N=S(a.n,'sust','Núcleo');
+ const D=S(d,'det','Determinante',`«${d}» es un determinante que presenta al sustantivo`);
+ if(v===0){const j=pick(AD)[a.g];return {ty:'SN',segs:[D,N,S(j,'adj',null,`«${j}» es un SAdj que acompaña al sustantivo`)]}}
+ if(v===1){const b=Math.random()<.3?{s:pick(PROP),t:'sust'}:sn();const c=S('de '+b.s,'prep '+b.t,'Complemento','');c.d=`«${tx(c)}» es un SPrep que complementa al sustantivo`;return {ty:'SN',segs:[D,N,c]}}
+ if(v===2){const k=pick(INT),j=pick(AD)[a.g];return {ty:'SN',segs:[D,N,S(k+' '+j,'adv adj',null,`«${k} ${j}» es un SAdj (con el intensificador «${k}») que acompaña al sustantivo`)]}}
+ if(v===3){const p=pick(APOS);return {ty:'SN',segs:[S(p[0],'det','Determinante',`«${p[0]}» es un determinante`),S(p[1],'sust','Núcleo'),S(p[2],'sust',null,`«${p[2]}» es otro SN que acompaña al núcleo`)]}}
+ return {ty:'SN',segs:[S(pick(PROP),'sust','Núcleo','Un sintagma puede tener una sola palabra')]};
+}
+function gSAdj(){
+ const v=Math.random()*3|0;
+ if(v===0){const k=pick(INT),j=pick(ADJ1);return {ty:'SAdj',segs:[S(k,'adv','Modificador',`«${k}» es un intensificador (modificador de grado)`),S(j,'adj','Núcleo')]}}
+ const c=pick(ADJC),C=S(c[1]+' '+c[2],'prep '+c[3],'Complemento','');C.d=`«${tx(C)}» es su complemento argumental`;
+ if(v===1)return {ty:'SAdj',segs:[S(c[0],'adj','Núcleo'),C]};
+ const k=pick(['muy','bastante','demasiado','poco']);return {ty:'SAdj',segs:[S(k,'adv','Modificador',`«${k}» es un intensificador`),S(c[0],'adj','Núcleo'),C]};
+}
+function gSAdv(){
+ const v=Math.random()*4|0;
+ if(v===0){const k=pick(INT),a=pick(ADVM);return {ty:'SAdv',segs:[S(k,'adv','Modificador',`«${k}» es un cuantificador de grado`),S(a,'adv','Núcleo')]}}
+ if(v===3){const c=pick(COMPV);return {ty:'SAdv',segs:[S(c[0],'adv','Modificador',`«${c[0]}» es un cuantificador comparativo`),S(c[1],'adv','Núcleo'),S(c[2],c[3],null,`«${c[2]}» completa la comparación`)]}}
+ const a=pick(ADVL),b=place(a),C=S('de '+b.s,'prep '+b.t,'Complemento','');C.d=`«${tx(C)}» es un SPrep que complementa al adverbio`;
+ if(v===1)return {ty:'SAdv',segs:[S(a,'adv','Núcleo'),C]};
+ const k=pick(['muy','bastante','algo','demasiado']);return {ty:'SAdv',segs:[S(k,'adv','Modificador',`«${k}» es un cuantificador de grado`),S(a,'adv','Núcleo'),C]};
+}
+function gSP(){
+ const v=Math.random()*5|0;let p,T,tt,tn,tc,fr='';
+ if(v<=1){p=pick(PR);let a=noun(),d=det(a.g);while((p==='de'||p==='a')&&d==='el')d=det(a.g);
+  if(v===1){const j=pick(AD)[a.g];T=S(d+' '+a.n+' '+j,'det sust adj','Término','')}else T=S(d+' '+a.n,'det sust','Término','');tt='SN';tn=a.n;tc='sustantivo'}
+ else if(v===2){const q=pick(PADV);p=q[0];if(Math.random()<.3&&['lejos','tarde','cerca'].includes(q[1])){T=S('muy '+q[1],'adv adv','Término','')}else T=S(q[1],'adv','Término','');tt='SAdv';tn=q[1];tc='adverbio'}
+ else if(v===3){const a=pick(ADVL);p=pick(a==='cerca'||a==='lejos'||a==='alrededor'?['desde','hasta']:['desde','por']);const b=place(a);T=S(a+' de '+b.s,'adv prep '+b.t,'Término','');tt='SAdv';tn=a;tc='adverbio'}
+ else{if(Math.random()<.5){const q=pick(PADJ);const f=q[0].split(' ');p=f.pop();fr=f.join(' ');T=S(q[1],'adj','Término','');tt='SAdj';tn=q[1];tc='adjetivo'}
+  else{const q=pick(PSP);p=q[0];T=S(q[1],q[2],'Término','');tt='SPrep';tn=q[3];tc='preposición'}}
+ T.d=`«${tx(T)}» es el término de la preposición (un ${tt})`;
+ return {ty:'SPrep',segs:[S(p,'prep','Núcleo'),T],fr,tt,tn,tc};
+}
+const GEN={SN:gSN,SAdj:gSAdj,SAdv:gSAdv,SPrep:gSP};
+function genQ(c){
+ if(c==='ter'){const g=gSP(),[P,T]=g.segs;
+  return [(g.fr?g.fr+' ':'')+tx(P)+' ['+tx(T)+']',g.tt,`El término «${tx(T)}» es un ${g.tt}: su palabra central es «${g.tn}», ${g.tc==='preposición'?'una':'un'} ${g.tc}.`]}
+ let g;do{g=GEN[pick(Object.keys(GEN))]()}while(c==='rol'&&g.segs.length<2);
+ const ni=g.segs.findIndex(x=>x.r==='Núcleo'),nw=tx(g.segs[ni]);
+ g.segs[ni].d=`«${nw}» es el núcleo, la palabra central`;
+ if(c==='rol'){const ok=g.segs.filter(x=>x.r),o2=ok.filter(x=>x.r!=='Núcleo');const m=o2.length&&Math.random()<.75?pick(o2):pick(ok);
+  return [g.segs.map(x=>x===m?'['+tx(x)+']':tx(x)).join(' '),m.r,m.d.charAt(0).toUpperCase()+m.d.slice(1)+'.']}
+ const w=g.segs.flatMap(x=>x.w),p=w.map(x=>x[0]).join(' '),t=w.map(x=>x[1]).join(' ');
+ const nIdx=g.segs.slice(0,ni).reduce((a,x)=>a+x.w.length,0);
+ const why=(g.ty==='SPrep'?`Lo organiza la preposición «${nw}», seguida de su término.`:`El núcleo es «${nw}», ${g.ty==='SAdv'?'un adverbio':g.ty==='SAdj'?'un adjetivo':'un sustantivo'}.`)+' '+g.segs.filter((x,k)=>k!==ni&&x.d).map(x=>x.d.charAt(0).toUpperCase()+x.d.slice(1)+'.').join(' ');
+ return c==='tipo'?[p,g.ty,why.trim(),t]:[p,nIdx,why.trim(),t];
+}
+let seen={};try{seen=JSON.parse(localStorage.getItem('sintag-seen')||'{}')}catch(e){}
+function fixed(c){
+ let pool=D[c].filter(x=>!seen[c+'|'+x[0]]);
+ if(!pool.length){D[c].forEach(x=>delete seen[c+'|'+x[0]]);pool=D[c]}
+ const x=pick(pool);seen[c+'|'+x[0]]=1;try{localStorage.setItem('sintag-seen',JSON.stringify(seen))}catch(e){}
+ return x;
+}
+const N=10;
+let st={};try{st=JSON.parse(localStorage.getItem('sintag-stats')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sintag-stats',JSON.stringify(st))}catch(e){}};
+let mode='mix',qs=[],i=0,score=0,done=false,miss=[];
+
+const modeList=[['mix','Mezcla de todo'],...Object.entries(CATS).map(([k,v])=>[k,v.n])];
+function drawModes(){$('modes').innerHTML=modeList.map(([k,n])=>`<button data-m="${k}" class="${k===mode?'on':''}">${n}</button>`).join('')}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;drawModes();start()});
+
+function start(){
+ qs=[];const used=new Set();let guard=0;
+ while(qs.length<N&&guard++<500){
+  const c=mode==='mix'?pick(Object.keys(D)):mode;
+  const x=(c==='arg'||Math.random()<.25)?fixed(c):genQ(c);
+  if(used.has(x[0]))continue;used.add(x[0]);qs.push([c,x]);
+ }
+ i=0;score=0;miss=[];draw();
+}
+function draw(){
+ const q=$('quiz');
+ if(i>=qs.length){return result()}
+ done=false;
+ const [c,x]=qs[i];
+ let body;
+ if(c==='nuc'){
+  body=`<div class="phrase" id="ph">${x[0].split(' ').map((w,k)=>`<button class="w" data-k="${k}">${esc(w)}</button>`).join('')}</div>`;
+ }else{
+  const o=OPTS[c];
+  body=`<div class="phrase">${mk(x[0])}</div><div class="opts" id="opts">${o.map((v,k)=>`<button class="opt" data-v="${v}" style="${T[v]?'--c:var('+T[v].c+')':''}"><kbd>${k+1}</kbd>${T[v]?'<span class="sw"></span>':''}${esc(lab(v))}</button>`).join('')}</div>`;
+ }
+ q.innerHTML=`<div class="meta"><span>Pregunta ${i+1} de ${qs.length}</span><span>Aciertos: <b>${score}</b></span></div>
+ <div class="prog"><i style="width:${i/qs.length*100}%"></i></div>
+ <span class="cat">${CATS[c].n}</span>
+ <div class="ask">${CATS[c].ask}</div>${body}
+ <div class="fb" id="fb"></div>
+ <div class="next hid" id="nx"><button class="btn" id="nb">${i+1<qs.length?'Siguiente':'Ver resultado'}</button></div>`;
+}
+function answer(v){
+ if(done)return;done=true;
+ const [c,x]=qs[i];const ok=String(v)===String(x[1]);
+ if(ok)score++;else miss.push([c,x]);
+ st[c]=st[c]||[0,0];st[c][1]++;if(ok)st[c][0]++;save();bars();
+ if(c==='nuc'){
+  document.querySelectorAll('#ph .w').forEach(b=>{b.disabled=true;if(+b.dataset.k===x[1])b.classList.add('ok');else if(+b.dataset.k===+v)b.classList.add('ko')});
+ }else{
+  document.querySelectorAll('#opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===String(x[1]))b.classList.add('ok');else if(b.dataset.v===String(v))b.classList.add('ko')});
+ }
+ const right=c==='nuc'?'«'+x[0].split(' ')[x[1]]+'»':lab(x[1]);
+ let h=ok?'<b class="r">¡Correcto!</b>':'<b class="x">No es así.</b> La respuesta correcta es <b>'+esc(right)+'</b>.';
+ if(c==='tipo')h+=bd(x[0],x[3],nucIdx(x[3],x[1]));
+ if(c==='nuc')h+=bd(x[0],x[3],x[1],ok?-1:+v);
+ h+='<p><b>Por qué:</b> '+esc(x[2])+'</p>';
+ if(!ok){
+  let y;
+  if(c==='nuc'){const w=x[0].split(' ')[v],cat=x[3].split(' ')[v];y=(NOT[cat]||(w=>`«${w}» forma parte de un complemento, no es la palabra central.`))(w)}
+  else{y='Recuerda: '+DEF[v];
+   if(c==='tipo'){const k=nucIdx(x[3],x[1]);y+=' Aquí la palabra central, «'+x[0].split(' ')[k]+'», es '+(x[1]==='SPrep'?'una preposición seguida de su término':'un '+CN[x[3].split(' ')[k]])+'.'}
+  }
+  h+='<p class="you"><b>Has elegido '+esc(c==='nuc'?'«'+x[0].split(' ')[v]+'»':lab(v))+'.</b> '+esc(y)+'</p>';
+  if(c!=='nuc'&&c!=='tipo')h+='<p><b>La correcta es '+esc(lab(x[1]))+'.</b> '+esc(DEF[x[1]].charAt(0).toUpperCase()+DEF[x[1]].slice(1))+'</p>';
+  h+='<p class="tip"><b>Truco:</b> '+esc(TIP[c])+'</p>';
+ }
+ $('fb').innerHTML=h;
+ $('fb').classList.add('show');$('nx').classList.remove('hid');$('nb').focus();
+}
+function result(){
+ const p=Math.round(score/qs.length*100);
+ const msg=p===100?'¡Perfecto!':p>=80?'Muy bien, casi lo tienes.':p>=50?'Vas por buen camino.':'Repasa la teoría y vuelve a intentarlo.';
+ $('quiz').innerHTML=`<div class="res"><div><div class="big">${score}/${qs.length}</div><h3 style="font-size:26px;margin-top:12px">${msg}</h3>
+ <div class="next" style="justify-content:flex-start"><button class="btn" id="again">Otra ronda</button><button class="btn ghost" id="torep">Ir al repaso</button></div></div>
+ <div>${miss.length?'<b style="font-family:Lexend">Para revisar</b><ul class="miss">'+miss.map(([c,x])=>`<li><b>${mk(x[0])}</b> → ${esc(c==='nuc'?'núcleo «'+x[0].split(' ')[x[1]]+'»':lab(x[1]))}<br><span style="color:var(--soft)">${esc(x[2])}</span></li>`).join('')+'</ul>':'<p>No has fallado ninguna. Prueba otro tipo de ejercicio.</p>'}</div></div>`;
+ done=true;
+}
+$('quiz').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.classList.contains('w'))answer(+t.dataset.k);
+ else if(t.classList.contains('opt'))answer(t.dataset.v);
+ else if(t.id==='nb'){i++;draw()}
+ else if(t.id==='again')start();
+ else if(t.id==='torep')tab('r');
+});
+document.addEventListener('keydown',e=>{
+ if($('vp').classList.contains('hid')||e.target.closest('.modes,.tabs'))return;
+ if(!done&&/^[1-5]$/.test(e.key)){const b=document.querySelectorAll('#opts .opt')[e.key-1];if(b)answer(b.dataset.v)}
+ else if(done&&e.key==='Enter'&&$('nb')&&document.activeElement!==$('nb')){e.preventDefault();i++;draw()}
+});
+function bars(){
+ $('bars').innerHTML=Object.entries(CATS).map(([k,v])=>{const [a,t]=st[k]||[0,0];const p=t?Math.round(a/t*100):0;
+ return `<div class="bar"><span class="t">${v.n}</span><span class="tr"><i style="width:${p}%"></i></span><span class="n">${t?p+'%':'—'} <small>(${a}/${t})</small></span></div>`}).join('');
+}
+$('reset').addEventListener('click',()=>{st={};save();bars()});
+function tab(w){
+ $('tab-p').setAttribute('aria-selected',w==='p');$('tab-r').setAttribute('aria-selected',w==='r');
+ $('vp').classList.toggle('hid',w!=='p');$('vr').classList.toggle('hid',w!=='r');$('modes').classList.toggle('hid',w!=='p');
+}
+$('tab-p').onclick=()=>tab('p');$('tab-r').onclick=()=>tab('r');
+
+// Repaso
+const steps=[[['Perro'],'Sustantivo'],[['El','perro'],'Det. + sustantivo'],[['El','perro','ladró'],'+ verbo'],[['El','perro','ladró','por','el','ruido'],'+ prep. + det. + sustantivo']];
+$('steps').innerHTML=steps.map(([w,d],k)=>`<div class="st">${w.map((x,j)=>`<span class="${k&&j>=steps[k-1][0].length?'new':''}">${x}</span>`).join('')}<em style="color:var(--soft);margin-left:6px">${d}</em></div>`).join('');
+const TY=[
+['SN','Núcleo: sustantivo','El <u>perro</u> noble',['Determinante: <i>el / este perro</i>','SAdj: <i>el perro noble</i>','SN: <i>el perro Lucas</i>','SPrep: <i>el perro de Luis</i>']],
+['SAdj','Núcleo: adjetivo','Muy <u>cansado</u>',['Intensificador: <i>muy, poco, bastante, demasiado</i>','Adverbio de modalidad: <i>lamentablemente cotidiana</i>','Argumental: <i>cansado de gritar</i>','Adjunto: <i>lleno hasta la mitad</i>']],
+['SAdv','Núcleo: adverbio','Muy <u>cerca</u> de casa',['Cuantificador de grado: <i>muy cerca</i>','Comparativo o consecutivo: <i>más tarde que ayer</i>','Complemento (SPrep): <i>cerca de casa</i>','Suelen ser de lugar, tiempo y modo']],
+['SPrep','Preposición + término','<u>Desde</u> la ventana',['Término SN: <i>desde la ventana</i>','Término SAdj: <i>pasar por listo</i>','Término SAdv: <i>hasta pronto</i>','Término SPrep: <i>tras de ti</i>','El término no puede omitirse']]];
+$('types').innerHTML=TY.map(([k,s,ex,l])=>`<div class="ty" style="--c:var(${T[k].c})"><h3>${T[k].n} (${k})</h3><div style="font-size:15px;color:var(--soft);margin-top:6px">${s}</div><div class="ex">${ex}</div><ul>${l.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`).join('');
+
+drawModes();bars();start();
+}
+</script>
+</body>
+</html>

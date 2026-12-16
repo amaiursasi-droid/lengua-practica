@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practica la oración simple</title>
+<meta name="claude:search" content="Web de práctica para el tema de la oración simple: sujeto, predicado nominal y verbal, funciones sintácticas, complementos circunstanciales y clasificación de oraciones. Se responde a rondas de preguntas con corrección y explicación inmediata, se analizan oraciones paso a paso y hay un repaso. Parecido a un cuestionario o ejercicios de análisis sintáctico de gramática española, en verde y amarillo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1a14);--ink:light-dark(#10231b,#ebf6f0);--soft:light-dark(#50655b,#a3bdb0);
+--band:light-dark(#0f6b4a,#0d4733);--card:light-dark(#ffffff,#13291f);--line:light-dark(#d9e6df,#2a4a3b);
+--chip:light-dark(#eaf4ee,#1d3a2d);--acc:#ffc928;--main:light-dark(#0f6b4a,#6fd9a8);
+--ok:light-dark(#0b7d46,#4fd98f);--ko:light-dark(#c8243a,#ff7f8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button{font-family:Lexend,system-ui,sans-serif}h1,h2,h3{line-height:1.1;margin:0}
+.band{padding-block:clamp(20px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}.hid{display:none!important}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding-bottom:clamp(90px,13vw,150px)!important}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+header p{margin:8px 0 0;max-width:60ch;color:#dcf3e7}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.14);padding:5px;border-radius:999px}
+.tabs button{border:0;background:none;cursor:pointer;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;color:#fff;min-height:44px}
+.tabs button[aria-selected=true]{background:#fff;color:#0f6b4a}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.modes button{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:9px 15px;font-weight:500;font-size:15px;cursor:pointer;min-height:44px;flex:none}
+.modes button.on{background:var(--acc);border-color:var(--acc);color:#10231b}
+@media(max-width:700px){.modes{flex-wrap:nowrap;overflow-x:auto;margin-inline:-5vw;padding:4px 5vw}}
+</style>
+<header class="band"><div class="in">
+ <div class="top">
+  <div><h1>La oración simple</h1><p>Practica el Tema 4: sujeto, predicado, funciones y clases de oraciones.</p></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tab-p" aria-selected="true">Practicar</button><button role="tab" id="tab-r" aria-selected="false">Repaso</button></div>
+ </div>
+ <div class="modes" id="modes"></div>
+</div></header>
+<style>
+main{margin-top:calc(-1 * clamp(76px,12vw,130px))}
+.card{background:var(--card);border-radius:22px;box-shadow:0 18px 50px rgba(5,50,30,.16);border:1px solid var(--line);padding:clamp(18px,4vw,44px)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft)}
+.prog{height:8px;background:var(--chip);border-radius:9px;overflow:hidden;margin:10px 0 20px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.cat{display:inline-block;font:600 13px Lexend,sans-serif;padding:5px 10px;border-radius:7px;background:var(--chip)}
+.ask{font:600 clamp(18px,2.4vw,23px)/1.3 Lexend,sans-serif;margin:14px 0 6px}
+.phrase{font:500 clamp(23px,4vw,36px)/1.4 Lexend,sans-serif;margin:12px 0 20px;padding:16px 0;border-block:1.5px dashed var(--line)}
+.phrase mark{background:var(--acc);color:#10231b;border-radius:6px;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gs{display:flex;flex-wrap:wrap;gap:8px;font-size:clamp(20px,3.2vw,28px)}
+.g{border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:6px 14px;font-weight:500;font-size:inherit;line-height:1.35;min-height:48px;text-align:left;cursor:pointer}
+.g small{display:block;font:400 14px/1.3 "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+.g:disabled{cursor:default}.g.now{background:var(--acc);border-color:var(--acc);color:#10231b}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:9px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 14px;font-weight:600;font-size:16px;line-height:1.3;cursor:pointer;min-height:50px}
+.opt kbd{font:600 13px Lexend,sans-serif;width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:var(--chip);color:var(--soft);flex:none}
+@media(hover:hover){.opt:hover:not(:disabled),.g:hover:not(:disabled){border-color:var(--main)}}
+.opt:disabled{cursor:default;opacity:.55}
+.ok{opacity:1!important;border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 15%,var(--card))!important}
+.ko{opacity:1!important;border-color:var(--ko)!important;background:color-mix(in srgb,var(--ko) 13%,var(--card))!important}
+.fb{margin-top:18px;border-radius:14px;padding:16px 18px;background:var(--chip);scroll-margin:16px}
+.fb p{margin:10px 0 0}.fb p:first-child{margin:0}.r{color:var(--ok)}.x{color:var(--ko)}
+.next{margin-top:18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 22px;font-weight:600;font-size:16px;cursor:pointer;min-height:48px;background:light-dark(#0f6b4a,#6fd9a8);color:light-dark(#fff,#0a1a14)}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.big{font:700 clamp(56px,10vw,96px)/1 Lexend,sans-serif}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}}
+.miss{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.miss li{background:var(--chip);border-radius:10px;padding:10px 14px;font-size:15px}
+h2{font-size:clamp(25px,3.4vw,34px)}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 6em;gap:4px 12px;align-items:center;font-size:15px}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 6em}.bar .t{grid-column:1/-1}}
+.bar .tr{height:14px;border-radius:9px;background:var(--chip);overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--main)}
+.bar .n{text-align:right;color:var(--soft)}
+</style>
+<main class="band" style="padding-top:0">
+ <div class="in" id="vp">
+  <div class="card" id="quiz"></div>
+  <section style="margin-top:44px">
+   <div class="top" style="align-items:center;margin-bottom:18px"><h2>Tu progreso</h2><button class="btn ghost" id="reset">Borrar progreso</button></div>
+   <div class="bars" id="bars"></div>
+   <p style="color:var(--soft);font-size:14px">Se guarda solo en este navegador.</p>
+  </section>
+ </div>
+<style>
+#vr h2{margin:40px 0 12px}#vr .card>h2{margin-top:0}
+.meth{counter-reset:a;list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.meth li{counter-increment:a;background:var(--acc);color:#10231b;border-radius:14px;padding:14px 16px}
+.meth li::before{content:counter(a);display:block;font:700 26px/1.1 Lexend,sans-serif}
+.ty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.ty div{border-radius:16px;padding:16px 18px;background:var(--chip)}
+.ty h3{font-size:18px;color:var(--main)}.ty p{margin:8px 0 0}.ty .ex{font-style:italic}
+</style>
+ <div class="in hid" id="vr"><div class="card">
+  <h2>Cómo analizar una oración</h2>
+  <p style="max-width:66ch;margin:0">Sigue siempre el mismo orden. Y recuerda: «un bocadillo» <b>es</b> un sintagma nominal (su forma), pero <b>hace de</b> complemento directo (su función).</p>
+  <ol class="meth"><li>Localiza el verbo.</li><li>Busca el sujeto: cambia el verbo de número y mira qué cambia con él.</li><li>Separa el predicado: todo lo demás.</li><li>Reconoce los grupos de palabras y su núcleo.</li><li>Ponle nombre a cada grupo con su prueba.</li></ol>
+  <div id="rep"></div>
+ </div></div>
+</main>
+<footer class="band" style="color:var(--soft);font-size:14px"><div class="in">Basado en tu resumen del Tema 4, «La oración simple». Las oraciones que no están en el resumen son ejemplos nuevos para practicar.</div></footer>
+<script>
+{
+const F={S:'Sujeto',V:'Verbo',Atr:'Atributo',CD:'Complemento directo (CD)',CI:'Complemento indirecto (CI)',CC:'Complemento circunstancial (CC)',CR:'Complemento de régimen (CRég.)',CP:'Complemento predicativo (CPred.)',CAg:'Complemento agente (CAg.)'};
+const FS=['Atr','CD','CI','CC','CR','CP','CAg'];
+const Q={lugar:'¿dónde?',tiempo:'¿cuándo?',modo:'¿cómo?','compañía':'¿con quién?',instrumento:'¿con qué?',finalidad:'¿para qué?',cantidad:'¿cuánto?',causa:'¿por qué?'};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const CATS={
+ suj:{n:'Encuentra el sujeto',ask:'Toca el sujeto de la oración.'},
+ cls:{n:'Clase de sujeto',ask:'¿Cómo es el sujeto de esta oración?',o:{ag:'Aparece y es agente',pa:'Aparece y es paciente',el:'Elíptico (no aparece)',ce:'Cero (impersonal)'}},
+ pre:{n:'Predicado nominal o verbal',ask:'¿Qué tipo de predicado tiene?',o:{N:'Predicado nominal',P:'Predicado verbal'}},
+ fun:{n:'Funciones del predicado',ask:'¿Qué función hace la parte marcada?',o:Object.fromEntries(FS.map(k=>[k,F[k]]))},
+ cc:{n:'Tipos de circunstancial',ask:'La parte marcada es un complemento circunstancial. ¿De qué tipo?',o:Object.fromEntries(Object.keys(Q).map(k=>[k,cap(k)]))},
+ nov:{n:'Del nombre, adjetivo o adverbio',ask:'¿A qué complementa la parte marcada?',o:{CN:'Complemento del nombre (CN)',CAdj:'Complemento del adjetivo (CAdj)',CAdv:'Complemento del adverbio (CAdv)'}},
+ act:{n:'Actitud del hablante',ask:'Según la actitud del hablante, ¿qué oración es?',o:{enu:'Enunciativa',int:'Interrogativa',exc:'Exclamativa',exh:'Exhortativa o imperativa',dub:'Dubitativa',des:'Desiderativa'}},
+ cla:{n:'Clases según el predicado',ask:'Según el predicado, ¿qué oración es?',o:{cop:'Copulativa o atributiva',tra:'Activa transitiva',int:'Activa intransitiva',ref:'Activa reflexiva',rec:'Activa recíproca',pas:'Pasiva propia',pre:'Pasiva refleja'}},
+ est:{n:'Bimembre o unimembre',ask:'Según la estructura interna, ¿qué oración es?',o:{bs:'Bimembre simple',bc:'Bimembre compuesta',u:'Unimembre'}},
+ ana:{n:'Análisis completo',ask:''}
+};
+// Oración: grupos "texto/función/prueba" separados por |. Tipo: A agente, X otro explícito, P paciente, 0 impersonal, E:pronombre elíptico. Último: prueba de concordancia
+const C=`Juan/S|come/V|un bocadillo/CD/Juan lo come#A#Juan y Ana comen
+Juan/S|da/V|un bocadillo/CD/Juan lo da|a Luis/CI/Juan le da un bocadillo#A#Juan y Ana dan
+Juan/S|es/V|médico/Atr/Juan lo es#X#Juan y Ana son
+Juan/S|está/V|cansado/Atr/Juan lo está#X#Juan y Ana están
+Juan/S|tiene/V|dos casas/CD/Juan las tiene#X#Juan y Ana tienen
+Ella/S|llegará/V|tarde/CC:tiempo#A#Ellas llegarán
+El gato/S|duerme/V|en el tejado/CC:lugar#X#Los gatos duermen
+Los alumnos/S|hablan/V|de fútbol/CR/Hablan de eso#A#El alumno habla
+Las excursionistas/S|llegaron/V|cansadas/CP/las excursionistas#A#La excursionista llegó
+Marta/S|lleva/V|la blusa/CD/Marta la lleva|sucia/CP/la blusa#X#Marta y Ana llevan
+Juan/S|fue operado/V|por esos cirujanos/CAg/Esos cirujanos operaron a Juan#P#Juan y Ana fueron operados
+Una manzana/S|es comida/V|por Juan/CAg/Juan come una manzana#P#Unas manzanas son comidas
+El coche/S|es/V|rojo/Atr/El coche lo es#X#Los coches son
+Juan/S|compra/V|unos libros/CD/Juan los compra#A#Juan y Ana compran
+Envié/V|una carta/CD/La envié|a tu padre/CI/Le envié una carta#E:yo
+Luis/S|vendrá/V|mañana/CC:tiempo#A#Luis y Ana vendrán
+Yo/S|me olvidé/V|del cumpleaños de Luis/CR/Me olvidé de eso#X#Nosotros nos olvidamos
+La niña/S|se despertó/V|sobresaltada/CP/la niña#X#Las niñas se despertaron
+Todos los enfermos/S|fueron visitados/V|por el médico/CAg/El médico visitó a todos los enfermos#P#El enfermo fue visitado
+Me/CI/A él le gustan los caramelos|gustan/V|los caramelos/S#X#Me gusta el caramelo
+Comió/V|muy bien/CC:modo#E:él o ella
+Hace/V|mucho calor/CD/Lo hace|en verano/CC:tiempo#0
+Hay/V|tres libros/CD/Los hay|en la mesa/CC:lugar#0
+Llueve/V|mucho/CC:cantidad|en otoño/CC:tiempo#0
+Nevó/V|toda la noche/CC:tiempo#0
+Había/V|muchas personas/CD/Las había|en la plaza/CC:lugar#0
+Anochece/V|pronto/CC:tiempo|en invierno/CC:tiempo#0
+Se vive/V|bien/CC:modo|aquí/CC:lugar#0
+La maestra/S|explica/V|la lección/CD/La maestra la explica|a los niños/CI/La maestra les explica la lección#A#Las maestras explican
+Mi abuela/S|prepara/V|croquetas/CD/Mi abuela las prepara|los domingos/CC:tiempo#A#Mis abuelas preparan
+Los vecinos/S|pintaron/V|la fachada/CD/Los vecinos la pintaron|con brochas/CC:instrumento#A#El vecino pintó
+El carpintero/S|cortó/V|la madera/CD/El carpintero la cortó|con una sierra/CC:instrumento#A#Los carpinteros cortaron
+Lucía/S|abrió/V|la puerta/CD/Lucía la abrió|con la llave/CC:instrumento#A#Lucía y Ana abrieron
+Pablo/S|escribe/V|con un lápiz/CC:instrumento#A#Pablo y Ana escriben
+Mis primos/S|jugaron/V|con sus amigos/CC:compañía|en el parque/CC:lugar#A#Mi primo jugó
+Elena/S|viajó/V|a Bilbao/CC:lugar|con su hermana/CC:compañía#A#Elena y Ana viajaron
+Cenaré/V|con mis padres/CC:compañía|esta noche/CC:tiempo#E:yo
+Ane/S|trabaja/V|con su tía/CC:compañía#A#Ane y Jon trabajan
+Mikel/S|estudia/V|para aprobar/CC:finalidad#A#Mikel y Ana estudian
+Ahorramos/V|para las vacaciones/CC:finalidad#E:nosotros o nosotras
+Los jugadores/S|entrenan/V|para la final/CC:finalidad#A#El jugador entrena
+Mi madre/S|madruga/V|para correr/CC:finalidad#A#Mi madre y mi tía madrugan
+El árbitro/S|suspendió/V|el partido/CD/El árbitro lo suspendió|por la lluvia/CC:causa#A#Los árbitros suspendieron
+Nerea/S|volvió/V|a casa/CC:lugar|por la fiebre/CC:causa#A#Nerea y Ana volvieron
+Los niños/S|lloran/V|de miedo/CC:causa#A#El niño llora
+El bebé/S|tosía/V|por el humo/CC:causa#A#Los bebés tosían
+Iker/S|ha estudiado/V|mucho/CC:cantidad|este mes/CC:tiempo#A#Iker y Ana han estudiado
+Mi hermano/S|habla/V|demasiado/CC:cantidad#A#Mis hermanos hablan
+Tu perro/S|come/V|poco/CC:cantidad#A#Tus perros comen
+El tren/S|avanza/V|lentamente/CC:modo#X#Los trenes avanzan
+La directora/S|habló/V|con calma/CC:modo#A#Las directoras hablaron
+Confío/V|en mis amigas/CR/Confío en eso (o en ellas)#E:yo
+Los vecinos/S|se quejan/V|del ruido/CR/Se quejan de eso#A#El vecino se queja
+El equipo/S|carece/V|de entrenador/CR/Carece de eso#X#Los equipos carecen
+Mi padre/S|se acuerda/V|de su infancia/CR/Se acuerda de eso#X#Mis padres se acuerdan
+Todo el plan/S|depende/V|de tu respuesta/CR/Depende de eso#X#Todos los planes dependen
+Los alumnos/S|se adaptaron/V|al horario nuevo/CR/Se adaptaron a eso#X#El alumno se adaptó
+Maite/S|insistió/V|en su idea/CR/Insistió en eso#A#Maite y Ana insistieron
+Pienso/V|en las vacaciones/CR/Pienso en eso#E:yo
+Vimos/V|a tu hermana/CD/La vimos|en el cine/CC:lugar#E:nosotros o nosotras
+El perro/S|persigue/V|a los gatos/CD/El perro los persigue#A#Los perros persiguen
+Saludé/V|al profesor/CD/Lo saludé|en el pasillo/CC:lugar#E:yo
+El cartero/S|entregó/V|el paquete/CD/El cartero lo entregó|a mi vecina/CI/El cartero le entregó el paquete#A#Los carteros entregaron
+Compraste/V|flores/CD/Las compraste|en el mercado/CC:lugar#E:tú
+A Pedro/CI/Le duele la cabeza|le duele/V|la cabeza/S#X#A Pedro le duelen las muelas
+Nos/CI/A ellos les encanta el chocolate|encanta/V|el chocolate/S#X#Nos encantan los dulces
+Ayer/CC:tiempo|llegaron/V|mis tíos/S#A#Ayer llegó mi tío
+En el jardín/CC:lugar|crecen/V|las rosas/S#X#Crece la rosa
+Enseñé/V|las fotos/CD/Las enseñé|a mis primas/CI/Les enseñé las fotos#E:yo
+Contaron/V|un cuento/CD/Lo contaron|a los pequeños/CI/Les contaron un cuento#E:ellos o ellas
+La sopa/S|parece/V|fría/Atr/La sopa lo parece#X#Las sopas parecen
+Estamos/V|contentas/Atr/Lo estamos#E:nosotras
+Eres/V|una gran amiga/Atr/Lo eres#E:tú
+Los ejercicios/S|parecen/V|difíciles/Atr/Lo parecen#X#El ejercicio parece
+Mis hermanas/S|son/V|profesoras/Atr/Lo son#X#Mi hermana es
+El cielo/S|está/V|nublado/Atr/El cielo lo está#X#Los cielos están
+Esa casa/S|era/V|de mi abuelo/Atr/Esa casa lo era#X#Esas casas eran
+La caja/S|parecía/V|vacía/Atr/La caja lo parecía#X#Las cajas parecían
+La alumna/S|escuchaba/V|emocionada/CP/la alumna#A#Las alumnas escuchaban
+Los niños/S|duermen/V|tranquilos/CP/los niños#X#El niño duerme
+Irene/S|regresó/V|contenta/CP/Irene#A#Irene y Ana regresaron
+Encontré/V|abierta/CP/la ventana|la ventana/CD/La encontré abierta#E:yo
+Mi tía/S|bebe/V|el café/CD/Mi tía lo bebe|frío/CP/el café#A#Mis tías beben
+Los corredores/S|terminaron/V|agotados/CP/los corredores#X#El corredor terminó
+El coche/S|fue retirado/V|por la grúa/CAg/La grúa retiró el coche#P#Los coches fueron retirados
+La carta/S|fue escrita/V|por mi abuela/CAg/Mi abuela escribió la carta#P#Las cartas fueron escritas
+Los premios/S|serán entregados/V|por la alcaldesa/CAg/La alcaldesa entregará los premios|mañana/CC:tiempo#P#El premio será entregado
+El ladrón/S|fue detenido/V|por la policía/CAg/La policía detuvo al ladrón|en el puerto/CC:lugar#P#Los ladrones fueron detenidos
+Estas canciones/S|fueron compuestas/V|por Marta/CAg/Marta compuso estas canciones#P#Esta canción fue compuesta
+El puente/S|fue construido/V|por los romanos/CAg/Los romanos construyeron el puente#P#Los puentes fueron construidos
+Se venden/V|pisos/S|en el centro/CC:lugar#P#Se vende un piso`.split('\n').map(l=>{const [a,k,t]=l.split('#');
+ const g=a.split('|').map(x=>{const [w,f,p]=x.split('/');const [ff,cc]=f.split(':');return {w,f:ff,cc,p}});
+ return {g,k:k[0],el:k.slice(2),t,s:g.map(x=>x.w).join(' ')+'.'}});
+const B={
+nov:`La tía [Luisa] vive lejos.=CN=«Luisa» dice qué tía es: acompaña al sustantivo «tía».
+El coche [nuevo] corre mucho.=CN=«nuevo» es un adjetivo que acompaña al sustantivo «coche».
+El libro [de Luis] es azul.=CN=«de Luis» dice de quién es el sustantivo «libro».
+Vivimos cerca [del parque].=CAdv=«cerca» es un adverbio y «del parque» lo completa.
+Está triste [por la derrota].=CAdj=«triste» es un adjetivo y «por la derrota» explica el motivo de esa tristeza.
+La casa [de mi abuela] es grande.=CN=«de mi abuela» acompaña al sustantivo «casa».
+Estoy orgullosa [de ti].=CAdj=«orgullosa» es un adjetivo y «de ti» lo completa.
+El gato está debajo [de la mesa].=CAdv=«debajo» es un adverbio de lugar y «de la mesa» lo completa.
+Es un zumo rico [en vitaminas].=CAdj=«rico» es un adjetivo y «en vitaminas» dice en qué lo es.
+Compré una mesa [de madera].=CN=«de madera» acompaña al sustantivo «mesa».
+Llegó antes [de la cena].=CAdv=«antes» es un adverbio de tiempo y «de la cena» lo completa.
+Eres capaz [de ganar].=CAdj=«capaz» es un adjetivo y «de ganar» lo completa.
+El colegio está lejos [de mi casa].=CAdv=«lejos» es un adverbio y «de mi casa» lo completa.
+Saludé a la profesora [de Lengua].=CN=«de Lengua» acompaña al sustantivo «profesora».
+El vaso está lleno [de agua].=CAdj=«lleno» es un adjetivo y «de agua» lo completa.
+Aparcó detrás [del museo].=CAdv=«detrás» es un adverbio de lugar y «del museo» lo completa.
+Tu respuesta es fácil [de entender].=CAdj=«fácil» es un adjetivo y «de entender» lo completa.
+Hablaremos después [del partido].=CAdv=«después» es un adverbio de tiempo y «del partido» lo completa.
+Los zapatos [rojos] son míos.=CN=«rojos» es un adjetivo que acompaña al sustantivo «zapatos».
+Estamos contentos [con el resultado].=CAdj=«contentos» es un adjetivo y «con el resultado» lo completa.
+El perro duerme dentro [de la caseta].=CAdv=«dentro» es un adverbio de lugar y «de la caseta» lo completa.`,
+act:`Juan ha llegado.=enu=Da una información, en afirmativo.
+Juan no ha llegado.=enu=Da una información, en negativo. Las negativas también son enunciativas.
+¿Cómo te llamas?=int=Es una pregunta directa, con signos de interrogación.
+Dime cómo te llamas.=int=Es una pregunta indirecta: se pregunta algo, aunque no lleve signos. Así la clasifica tu resumen.
+¡Qué contento vienes hoy!=exc=Expresa un sentimiento o una emoción.
+Préstame tu cazadora.=exh=Pide u ordena algo, con el verbo en imperativo.
+Tal vez llegue pronto.=dub=«Tal vez» indica duda.
+Ojalá salga el sol.=des=«Ojalá» indica deseo.
+El tren sale a las ocho.=enu=Informa de un hecho.
+Mi hermana no come carne.=enu=Informa de un hecho en negativo.
+¿Has terminado los deberes?=int=Es una pregunta directa.
+¿Dónde está mi mochila?=int=Es una pregunta directa.
+Pregúntale si viene mañana.=int=Es una pregunta indirecta: dentro hay una pregunta sin signos («¿viene mañana?»).
+¡Qué bonito es este pueblo!=exc=Expresa admiración.
+¡Cuánto te he echado de menos!=exc=Expresa un sentimiento.
+¡Menuda sorpresa me has dado!=exc=Expresa sorpresa.
+Cierra la puerta.=exh=Es una orden, en imperativo.
+No corráis por el pasillo.=exh=Es una prohibición, y prohibir es dar una orden en negativo.
+Recoged los juguetes.=exh=Es una orden, en imperativo.
+Quizá vayamos a la playa.=dub=«Quizá» indica duda.
+A lo mejor llueve esta tarde.=dub=«A lo mejor» indica duda.
+Probablemente gane el otro equipo.=dub=«Probablemente» indica que no es seguro.
+Que tengas un buen viaje.=des=Expresa un deseo para otra persona.
+Ojalá apruebe todas.=des=«Ojalá» indica deseo.
+¡Que cumplas muchos más!=des=Expresa un deseo. Lleva exclamación, pero lo importante es que desea algo.`,
+cla:`Juan es médico.=cop=Verbo «ser» + atributo «médico».
+La sopa está caliente.=cop=Verbo «estar» + atributo «caliente».
+Tu idea parece buena.=cop=Verbo «parecer» + atributo «buena».
+Mis primas son muy altas.=cop=Verbo «ser» + atributo «muy altas».
+He comprado este libro.=tra=Tiene complemento directo: «este libro» → Lo he comprado.
+Juan come una manzana.=tra=Tiene complemento directo: «una manzana» → Juan la come.
+Los niños dibujan un castillo.=tra=Tiene complemento directo: «un castillo» → Los niños lo dibujan.
+Vimos a tu hermana.=tra=Tiene complemento directo: «a tu hermana» → La vimos.
+Mañana iré a la biblioteca.=int=No hay complemento directo: «mañana» es tiempo y «a la biblioteca», lugar.
+El bebé duerme en su cuna.=int=No hay complemento directo: «en su cuna» es lugar.
+Los pájaros vuelan muy alto.=int=No hay complemento directo: «muy alto» no se cambia por lo, la, los, las.
+Mi abuelo pasea por el monte.=int=No hay complemento directo: «por el monte» es lugar.
+Marta se peina.=ref=Marta peina y es ella misma la peinada.
+El gato se lava.=ref=El gato lava y se lava a sí mismo.
+Ana se mira en el espejo.=ref=Ana mira y es ella misma la mirada.
+Pablo se viste solo.=ref=Pablo se viste a sí mismo.
+Marta y Luisa se peinan la una a la otra.=rec=Son dos, y cada una recibe la acción de la otra.
+Ana y Pedro se abrazan.=rec=Ana abraza a Pedro y Pedro abraza a Ana.
+Los dos amigos se escriben.=rec=Cada amigo escribe al otro.
+Mis vecinos se saludan por la mañana.=rec=Un vecino saluda al otro, y al revés.
+El coche fue retirado por la grúa.=pas=Verbo «ser» + participio: «fue retirado». «Por la grúa» es el complemento agente.
+Los enfermos fueron visitados por el médico.=pas=Verbo «ser» + participio: «fueron visitados».
+La novela fue escrita por una maestra.=pas=Verbo «ser» + participio: «fue escrita».
+El premio será entregado por la directora.=pas=Verbo «ser» + participio: «será entregado».
+Se venden pisos.=pre=Lleva «se», pero nadie se vende a sí mismo: los pisos son vendidos.
+Se alquilan bicicletas.=pre=«Se» + verbo en activa: las bicicletas son alquiladas.
+Se arreglan zapatos.=pre=«Se» + verbo en activa: los zapatos son arreglados.
+Se construyó un puente nuevo.=pre=«Se» + verbo en activa: un puente nuevo fue construido.`,
+est:`Juan tiene dos casas.=bs=Hay sujeto («Juan») y un solo verbo («tiene»).
+Juan tiene dos casas y vende una.=bc=Hay sujeto y dos verbos: «tiene» y «vende».
+¡Cómo llueve!=u=«Llover» no tiene sujeto: solo hay predicado.
+Se vive bien aquí.=u=Es impersonal: nadie concreto hace de sujeto.
+Los alumnos leen un cuento.=bs=Hay sujeto («Los alumnos») y un solo verbo («leen»).
+Comió muy bien.=bs=El sujeto no se ve, pero existe: él o ella (sujeto elíptico). Por eso es bimembre.
+Envié una carta a tu padre.=bs=El sujeto es elíptico: yo. Tiene sujeto, así que es bimembre.
+Ana canta y Pedro toca la guitarra.=bc=Hay dos verbos: «canta» y «toca».
+Llegué tarde porque perdí el autobús.=bc=Hay dos verbos: «llegué» y «perdí».
+Quiero que vengas a mi fiesta.=bc=Hay dos verbos: «quiero» y «vengas».
+Mi hermano estudia y trabaja.=bc=Hay dos verbos: «estudia» y «trabaja».
+Cuando llego a casa, meriendo.=bc=Hay dos verbos: «llego» y «meriendo».
+¡Socorro!=u=Es una interjección: no hay sujeto.
+¡Ay!=u=Es una interjección: no hay sujeto.
+Hace mucho frío.=u=«Hacer» para hablar del tiempo es impersonal: no hay sujeto.
+Hay tres libros en la mesa.=u=«Haber» es impersonal. «Tres libros» es complemento directo, no sujeto.
+Nevó toda la noche.=u=«Nevar» no tiene sujeto.
+El coche ha sido retirado por la grúa.=bs=Hay sujeto («El coche») y «ha sido retirado» cuenta como un solo verbo.
+La niña se despertó sobresaltada.=bs=Hay sujeto («La niña») y un solo verbo.
+Me gustan los caramelos.=bs=El sujeto es «los caramelos», que concuerda con «gustan».`};
+for(const k in B)B[k]=B[k].split('\n').map(l=>l.split('='));
+const DEF={
+Atr:'El atributo solo aparece con ser, estar o parecer, y se cambia por «lo»: Juan es médico → Juan lo es.',
+CD:'El complemento directo recibe la acción y se cambia por lo, la, los, las: Juan come un bocadillo → Juan lo come.',
+CI:'El complemento indirecto es el destinatario y se cambia por le, les: Juan da un bocadillo a Luis → Juan le da un bocadillo.',
+CC:'El complemento circunstancial da información de lugar, tiempo, modo, causa, compañía, instrumento, finalidad o cantidad.',
+CR:'El complemento de régimen lleva una preposición que pide el propio verbo (hablar de, confiar en). Se cambia por la preposición + eso: Hablan de eso.',
+CP:'El complemento predicativo da una cualidad y concuerda con alguien de la oración, pero el verbo no es ser, estar ni parecer: Llegaron cansados.',
+CAg:'El complemento agente empieza por «por» y solo aparece en la voz pasiva. Dice quién hace la acción.',
+ag:'Es agente cuando el sujeto hace la acción: Juan come una manzana.',pa:'Es paciente cuando el sujeto recibe la acción, en voz pasiva: Una manzana es comida por Juan.',
+el:'Es elíptico cuando no aparece, pero se deduce por el verbo: Comió muy bien (él o ella).',ce:'Es cero cuando la oración es impersonal y no hay ningún sujeto posible: Hace mucho calor.',
+N:'El predicado nominal lleva ser, estar o parecer + atributo: Juan está cansado.',P:'El predicado verbal lleva un verbo con significado pleno: Juan tiene dos casas.',
+CN:'El complemento del nombre acompaña a un sustantivo.',CAdj:'El complemento del adjetivo completa a un adjetivo, con una preposición.',CAdv:'El complemento del adverbio completa a un adverbio (cerca, lejos, antes, debajo…).',
+'act-enu':'La enunciativa informa de algo, en afirmativo o en negativo.','act-int':'La interrogativa pregunta, con signos o sin ellos (indirecta).','act-exc':'La exclamativa expresa una emoción.','act-exh':'La exhortativa da una orden o mandato.','act-dub':'La dubitativa expresa duda: tal vez, quizá.','act-des':'La desiderativa expresa un deseo: ojalá, que + verbo.',
+'cla-cop':'La copulativa lleva ser, estar o parecer con atributo.','cla-tra':'La transitiva tiene complemento directo.','cla-int':'La intransitiva no tiene complemento directo.','cla-ref':'En la reflexiva, quien hace la acción la recibe.','cla-rec':'En la recíproca, dos o más se hacen la acción unos a otros.','cla-pas':'La pasiva propia lleva ser + participio: fue retirado.','cla-pre':'La pasiva refleja lleva «se» + verbo en activa, y se puede decir con «ser»: Se venden pisos → son vendidos.',
+'est-bs':'La bimembre simple tiene sujeto (aunque no se vea) y un verbo.','est-bc':'La bimembre compuesta tiene más de un verbo.','est-u':'La unimembre no tiene sujeto, solo predicado.'};
+for(const k in Q)DEF['cc-'+k]=`El de ${k} responde a ${Q[k]}`;
+const VS={'CD-CI':'Los dos pueden empezar por «a». Prueba: si encaja lo, la, los, las es directo; si encaja le, les es indirecto.',
+'CC-CR':'Los dos pueden llevar preposición. Prueba: si el verbo te obliga a usar esa preposición y puedes decir «de eso» o «en eso», es de régimen. Si responde a dónde, cuándo o por qué, es circunstancial.',
+'CC-CP':'Los dos pueden responder a «¿cómo?». Prueba: cambia el género o el número. Si la palabra cambia (cansado, cansadas), es predicativo; si no cambia (bien, lentamente), es circunstancial.',
+'Atr-CP':'Los dos son cualidades que concuerdan. Mira el verbo: con ser, estar o parecer es atributo; con cualquier otro, predicativo.',
+'CAg-CC':'Los dos pueden empezar por «por». Mira el verbo: si es pasiva y dice quién hace la acción, es agente; si dice el motivo, es circunstancial de causa.',
+'CC-CD':'El directo se cambia por lo, la, los, las; el circunstancial, no.','CD-CR':'El directo se cambia por lo, la, los, las. El de régimen conserva su preposición: de eso, en eso.','CD-CP':'El directo se cambia por lo, la, los, las. El predicativo es una cualidad que concuerda con otra palabra.','Atr-CD':'Mira el verbo: con ser, estar o parecer es atributo; con otros verbos puede ser directo.'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk=s=>esc(s).replace(/\[(.+?)\]/,'<mark>$1</mark>');
+const pick=a=>a[Math.random()*a.length|0],$=id=>document.getElementById(id);
+const low=w=>/^(Juan|Luis|Marta|Lucía|Pablo|Elena|Mikel|Nerea|Iker|Maite|Irene|Ane)/.test(w)?w:w.charAt(0).toLowerCase()+w.slice(1);
+const whyF=(x,s)=>{const w=`«${low(x.w)}»`;switch(x.f){
+ case'Atr':return `El verbo es ser, estar o parecer, y ${w} se cambia por «lo»: ${x.p}.`;
+ case'CD':return `${cap(w)} se cambia por lo, la, los, las: ${x.p}.`;
+ case'CI':return `${cap(w)} es el destinatario y equivale a le, les: ${x.p}.`;
+ case'CC':return `${cap(w)} responde a ${Q[x.cc]}: es circunstancial de ${x.cc}.`;
+ case'CR':return `El verbo pide esa preposición. Prueba con «eso»: ${x.p}.`;
+ case'CP':return `${cap(w)} es una cualidad que concuerda con «${x.p}», y el verbo no es ser, estar ni parecer.`;
+ case'CAg':return `La oración está en pasiva y ${w} dice quién hace la acción. En activa sería: ${x.p}.`;
+ case'V':return `${cap(w)} es el verbo, el núcleo del predicado.`;
+ case'S':return `${cap(w)} concuerda con el verbo. Si cambias el número, cambian los dos: ${s.t}.`}};
+const whyS=s=>s.k==='E'?`El sujeto no se ve, pero la terminación del verbo lo dice: ${s.el}.`:s.k==='0'?'Es una oración impersonal: nadie hace la acción, así que no tiene sujeto.':whyF(s.g.find(x=>x.f==='S'),s);
+const mark=(s,x)=>s.g.map(y=>y===x?'['+y.w+']':y.w).join(' ')+'.';
+// Banco de preguntas: {c, id, txt, a, why, s}
+const P={suj:[],cls:[],pre:[],fun:[],cc:[],nov:[],act:[],cla:[],est:[],ana:[]};
+C.forEach(s=>{const id=s.s;
+ const a=s.k==='E'?'el':s.k==='0'?'ce':s.g.findIndex(x=>x.f==='S');
+ P.suj.push({c:'suj',id,s,a,b:s.k==='E'||s.k==='0'?s.k:'S'+(a?1:0),why:whyS(s)});
+ const k={A:'ag',P:'pa',E:'el','0':'ce'}[s.k];
+ if(k)P.cls.push({c:'cls',id,txt:id,a:k,why:k==='ag'?`El sujeto, «${s.g[a].w}», aparece y es quien hace la acción.`:k==='pa'?`El sujeto, «${s.g[a].w}», aparece, pero no hace la acción: la recibe.`:whyS(s)});
+ const n=s.g.some(x=>x.f==='Atr'),v=s.g.find(x=>x.f==='V').w;
+ P.pre.push({c:'pre',id,txt:id,a:n?'N':'P',why:n?`«${low(v)}» es una forma de ser, estar o parecer y une el sujeto con el atributo.`:s.g.some(x=>x.f==='CAg')?`«${low(v)}» lleva «ser», pero como ayudante de la voz pasiva. El verbo que da el significado es el otro, así que es verbal.`:`«${low(v)}» tiene significado propio: no es ser, estar ni parecer.`});
+ s.g.forEach((x,i)=>{if(FS.includes(x.f))P.fun.push({c:'fun',id:id+i,txt:mark(s,x),a:x.f,why:whyF(x,s)});
+  if(x.cc)P.cc.push({c:'cc',id:id+i,txt:mark(s,x),a:x.cc,why:whyF(x,s)})});
+ if(s.g.length>2)P.ana.push({c:'ana',id,s,a:'ok',b:s.g.map(x=>x.f).sort().find(f=>f!=='V'&&f!=='S'&&f!=='CC')||'CC'});
+});
+for(const c in B)B[c].forEach(([t,a,w])=>P[c].push({c,id:t,txt:t,a,why:w}));
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let st=ls.get('oracion-stats'),seen=ls.get('oracion-seen');
+function next(c,used){ // primero se elige la respuesta, para que salgan todas por igual
+ const by={};P[c].forEach(q=>{if(!used.has(c+q.id))(by[q.b??q.a]??=[]).push(q)});
+ const l=pick(Object.values(by));let f=l.filter(q=>!seen[c+q.id]);
+ if(!f.length){l.forEach(q=>delete seen[c+q.id]);f=l}
+ const q=pick(f);used.add(c+q.id);seen[c+q.id]=1;return q}
+let mode='mix',qs=[],i=0,score=0,done=false,miss=[],A;
+function start(list){
+ const u=new Set();
+ if(list)qs=list;else{const ks=Object.keys(P).filter(k=>k!=='ana');
+  const seq=mode==='mix'?[...ks.sort(()=>Math.random()-.5),'ana']:Array(mode==='ana'?5:10).fill(mode);
+  qs=seq.map(c=>next(c,u));ls.set('oracion-seen',seen)}
+ i=0;score=0;miss=[];draw()}
+const optH=o=>`<div class="opts" id="opts">${Object.entries(o).map(([k,n],j)=>`<button class="opt" data-v="${k}"><kbd>${j+1}</kbd>${n}</button>`).join('')}</div>`;
+const NOS={el:'No aparece (elíptico)',ce:'No tiene (impersonal)'};
+const gsH=s=>`<div class="phrase gs" id="gs">${s.g.map((x,k)=>`<button class="g" data-k="${k}">${esc(x.w)}</button>`).join('')}</div>`;
+function draw(){
+ if(i>=qs.length)return result();
+ done=false;const q=qs[i],c=q.c;
+ $('quiz').innerHTML=`<div class="meta"><span>Pregunta ${i+1} de ${qs.length}</span><span>Aciertos: <b>${score}</b></span></div><div class="prog"><i style="width:${i/qs.length*100}%"></i></div>
+ <span class="cat">${CATS[c].n}</span><div class="ask" id="ask">${CATS[c].ask}</div>${c==='suj'?gsH(q.s)+optH(NOS):c==='ana'?gsH(q.s)+'<div id="ao"></div>':`<div class="phrase">${mk(q.txt)}</div>`+optH(CATS[c].o)}
+ <div class="fb hid" id="fb" aria-live="polite"></div><div class="next hid" id="nx"><button class="btn" id="nb">${i+1<qs.length?'Siguiente':'Ver resultado'}</button></div>`;
+ if(c==='ana'){const V=q.s.g.findIndex(x=>x.f==='V'),S=q.s.g.findIndex(x=>x.f==='S');
+  A={ph:0,V,S,rest:q.s.g.map((x,k)=>k).filter(k=>k!==V&&k!==S),bad:0,log:[]};anaStep()}
+}
+function anaStep(){
+ const q=qs[i],g=document.querySelectorAll('#gs .g');
+ g.forEach(b=>b.classList.remove('now'));
+ if(A.ph===0)$('ask').textContent='Paso 1. Toca el verbo.';
+ else if(A.ph===1){$('ask').textContent='Paso 2. Toca el sujeto.';$('ao').innerHTML=optH(NOS)}
+ else{const k=A.rest[A.ph-2];
+  if(k===undefined){$('ask').textContent='Análisis terminado';$('ao').innerHTML='';g.forEach(b=>b.disabled=true);return finish(!A.bad,
+   (A.bad?`<p><b class="x">${A.bad===1?'Un fallo':A.bad+' fallos'}.</b> Mira cada paso:</p>`:'<p><b class="r">¡Análisis perfecto!</b></p>')+A.log.map(l=>'<p>'+l+'</p>').join(''))}
+  $('ask').textContent=`Paso ${A.ph+1}. ¿Qué función hace «${low(q.s.g[k].w)}»?`;g[k].classList.add('now');$('ao').innerHTML=optH(CATS.fun.o)}
+}
+function anaAns(v,isG){
+ const s=qs[i].s,g=document.querySelectorAll('#gs .g');
+ const put=(k,ok)=>{const b=g[k],x=s.g[k];b.disabled=true;b.classList.add(ok?'ok':'ko');b.insertAdjacentHTML('beforeend',`<small>${F[x.f]}${x.cc?' de '+x.cc:''}</small>`)};
+ let ok,t,w;
+ if(A.ph===0){if(!isG)return;ok=+v===A.V;put(A.V,ok);t='Verbo';w=whyF(s.g[A.V],s)}
+ else if(A.ph===1){const r=A.S>=0?String(A.S):s.k==='E'?'el':'ce';ok=v===r;if(A.S>=0)put(A.S,ok);t='Sujeto';w=whyS(s)}
+ else{if(isG)return;const k=A.rest[A.ph-2],x=s.g[k];ok=v===x.f;put(k,ok);t=F[x.f];w=whyF(x,s);if(!ok)w+=' '+vs(v,x.f)}
+ if(!ok)A.bad++;
+ A.log.push(`<b class="${ok?'r':'x'}">${ok?'Bien':'Fallo'} · ${t}.</b> ${esc(w)}`);A.ph++;anaStep()
+}
+const vs=(a,b)=>VS[[a,b].sort().join('-')]||VS[a+'-'+b]||VS[b+'-'+a]||DEF[a];
+const def=(c,v)=>DEF[c+'-'+v]||DEF[v];
+function finish(ok,h){
+ const q=qs[i];done=true;if(ok)score++;else miss.push(q);
+ (st[q.c]??=[0,0])[1]++;if(ok)st[q.c][0]++;ls.set('oracion-stats',st);bars();
+ $('fb').innerHTML=h;$('fb').classList.remove('hid');$('nx').classList.remove('hid');
+ $('nb').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'});
+}
+const right=q=>q.c==='ana'?q.s.g.map(x=>x.w+': '+F[x.f]).join(' · '):q.c==='suj'?(NOS[q.a]||'«'+q.s.g[q.a].w+'»'):CATS[q.c].o[q.a];
+function answer(v,isG){
+ if(done)return;const q=qs[i],c=q.c;if(c==='ana')return anaAns(v,isG);
+ const ok=v===String(q.a);
+ document.querySelectorAll('#opts .opt,#gs .g').forEach(b=>{b.disabled=true;const z=b.dataset.v??b.dataset.k;if(z===String(q.a))b.classList.add('ok');else if(z===v)b.classList.add('ko')});
+ let h=ok?'<p><b class="r">¡Correcto!</b></p>':`<p><b class="x">No es así.</b> La respuesta es <b>${esc(right(q))}</b>.</p>`;
+ h+=`<p><b>Por qué:</b> ${esc(q.why)}</p>`;
+ if(!ok){let y;
+  if(c==='suj')y=isG?whyF(q.s.g[+v],q.s):DEF[v]+(NOS[q.a]?'':' Aquí sí aparece.');
+  else if(c==='fun')y=vs(v,q.a);else y=def(c,v);
+  h+=`<p><b>Lo que has elegido:</b> ${esc(y)}</p>`;
+  if(c==='suj')h+='<p><b>Truco:</b> pasa el verbo de singular a plural (o al revés). Lo que tenga que cambiar con él es el sujeto. Y nunca empieza por preposición.</p>';
+  else if(c!=='fun')h+=`<p><b>Recuerda:</b> ${esc(def(c,q.a))}</p>`}
+ finish(ok,h)
+}
+function result(){
+ done=true;const p=score/qs.length;
+ $('quiz').innerHTML=`<div class="res"><div><div class="big">${score}/${qs.length}</div><h3 style="font-size:24px;margin-top:12px">${p===1?'¡Perfecto!':p>=.8?'Muy bien, casi lo tienes.':p>=.5?'Vas por buen camino.':'Mira el repaso y vuelve a intentarlo.'}</h3>
+ <div class="next" style="justify-content:flex-start"><button class="btn" id="again">Otra ronda</button>${miss.length?'<button class="btn ghost" id="redo">Repetir los fallos</button>':''}<button class="btn ghost" id="torep">Ir al repaso</button></div></div>
+ <div>${miss.length?'<h3>Para revisar</h3><ul class="miss">'+miss.map(q=>`<li><b>${mk(q.txt||q.s.s)}</b><br>${esc(right(q))}${q.why?'<br><span style="color:var(--soft)">'+esc(q.why)+'</span>':''}</li>`).join('')+'</ul>':'<p>No has fallado ninguna. Prueba ahora «Análisis completo».</p>'}</div></div>`}
+$('quiz').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.classList.contains('g'))answer(t.dataset.k,true);else if(t.classList.contains('opt'))answer(t.dataset.v,false);
+ else if(t.id==='nb'){i++;draw();$('quiz').scrollIntoView({block:'nearest'});if($('quiz').getBoundingClientRect().top<0)$('quiz').scrollIntoView()}
+ else if(t.id==='again')start();else if(t.id==='redo')start(miss);else if(t.id==='torep')tab('r')});
+document.addEventListener('keydown',e=>{if($('vp').classList.contains('hid')||done||!/^[1-8]$/.test(e.key))return;const b=document.querySelectorAll('#opts .opt')[e.key-1];if(b)answer(b.dataset.v,false)});
+const ml=[['mix','Mezcla de todo'],['ana','Análisis completo'],...Object.entries(CATS).filter(([k])=>k!=='ana').map(([k,v])=>[k,v.n])];
+const modes=()=>$('modes').innerHTML=ml.map(([k,n])=>`<button data-m="${k}" class="${k===mode?'on':''}" aria-pressed="${k===mode}">${n}</button>`).join('');
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;const x=$('modes').scrollLeft;modes();$('modes').scrollLeft=x;start()});
+function bars(){$('bars').innerHTML=Object.entries(CATS).map(([k,v])=>{const [a,t]=st[k]||[0,0],p=t?Math.round(a/t*100):0;return `<div class="bar"><span class="t">${v.n}</span><span class="tr"><i style="width:${p}%"></i></span><span class="n">${t?`${p}% (${a}/${t})`:'Sin hacer'}</span></div>`}).join('')}
+$('reset').onclick=()=>{st={};ls.set('oracion-stats',st);bars()};
+function tab(w){for(const k of['p','r']){$('tab-'+k).setAttribute('aria-selected',k===w);$('v'+k).classList.toggle('hid',k!==w)}$('modes').classList.toggle('hid',w!=='p');scrollTo(0,0)}
+$('tab-p').onclick=()=>tab('p');$('tab-r').onclick=()=>tab('r');
+const R=[['El sujeto',[
+['Cómo es','Concuerda con el verbo en persona y número. Su núcleo es un sustantivo o un pronombre. Puede ir delante o detrás del verbo y nunca empieza por preposición.','El niño llegó / Los niños llegaron'],
+['Explícito','Aparece en la oración.','El gato está en el tejado.'],['Elíptico','No aparece, pero se deduce.','Comió muy bien. (él o ella)'],['Cero','No hay sujeto: oración impersonal.','Hace mucho calor.'],['Agente','Hace la acción, en voz activa.','Juan come una manzana.'],['Paciente','Recibe la acción, en voz pasiva.','Una manzana es comida por Juan.']]],
+['El predicado',[['Nominal','Verbo ser, estar o parecer + atributo.','Juan está cansado.'],['Verbal','Verbo con significado pleno, solo o con complementos.','Juan tiene dos casas.']]],
+['Complementos del verbo y su prueba',[['Atributo','Con ser, estar, parecer. Se cambia por «lo».','Juan es médico → Juan lo es'],['Directo (CD)','Se cambia por lo, la, los, las. En pasiva se convierte en sujeto.','Juan come un bocadillo → Juan lo come'],['Indirecto (CI)','El destinatario. Se cambia por le, les, se.','Juan da un bocadillo a Luis → Juan le da un bocadillo'],['De régimen (CRég.)','Preposición que pide el verbo. Prueba: preposición + eso.','Hablan de fútbol → Hablan de eso'],['Predicativo (CPred.)','Cualidad que concuerda, con un verbo que no es ser, estar ni parecer.','Llegaron cansados.'],['Agente (CAg.)','Empieza por «por», solo en pasiva.','Juan fue operado por esos cirujanos.'],['Circunstancial (CC)','Lugar (¿dónde?), tiempo (¿cuándo?), modo (¿cómo?), compañía (¿con quién?), instrumento (¿con qué?), finalidad (¿para qué?), cantidad (¿cuánto?) y causa (¿por qué?).','Vive ahí. Viene hoy. Vive bien. Vive con Luis.']]],
+['Los que no dependen del verbo',[['Del nombre (CN)','Completa un sustantivo.','el libro de Luis'],['Del adjetivo (CAdj)','Completa un adjetivo, con preposición.','triste por la derrota'],['Del adverbio (CAdv)','Completa un adverbio.','cerca del parque']]],
+['Los que más se confunden',[['Directo o indirecto',VS['CD-CI'],'La vi (a tu hermana) / Le di un libro (a tu hermana)'],['Régimen o circunstancial',VS['CC-CR'],'Habla de fútbol / Habla en clase'],['Predicativo o circunstancial de modo',VS['CC-CP'],'Llegó cansada / Llegó bien'],['Atributo o predicativo',VS['Atr-CP'],'Está cansada / Llegó cansada'],['Agente o causa',VS['CAg-CC'],'Fue visto por Ana / Volvió por la fiebre']]],
+['Clases según la actitud del hablante',[['Enunciativa','Informa, en afirmativo o negativo.','Juan no ha llegado.'],['Interrogativa','Pregunta directa o indirecta.','¿Cómo te llamas? / Dime cómo te llamas.'],['Exclamativa','Sentimiento o emoción.','¡Qué contento vienes hoy!'],['Exhortativa','Orden o mandato.','Préstame tu cazadora.'],['Dubitativa','Duda.','Tal vez llegue pronto.'],['Desiderativa','Deseo.','Ojalá salga el sol.']]],
+['Clases según el predicado',[['Copulativa','Ser, estar, parecer + atributo.','Juan es médico.'],['Transitiva','Con complemento directo.','He comprado este libro.'],['Intransitiva','Sin complemento directo.','Mañana iré a la biblioteca.'],['Reflexiva','La acción recae en uno mismo.','Marta se peina.'],['Recíproca','Unos a otros.','Marta y Luisa se peinan.'],['Pasiva propia','Ser + participio.','El coche fue retirado por la grúa.'],['Pasiva refleja','Se + verbo en activa.','Se venden pisos.']]],
+['Clases según la estructura',[['Bimembre simple','Sujeto y predicado, con un verbo.','Juan tiene dos casas.'],['Bimembre compuesta','Más de un verbo.','Juan tiene dos casas y vende una.'],['Unimembre','Sin sujeto, solo predicado.','¡Cómo llueve!']]]];
+$('rep').innerHTML=R.map(([t,l])=>`<h2>${t}</h2><div class="ty">${l.map(([a,b,c])=>`<div><h3>${a}</h3><p>${b}</p><p class="ex">${c}</p></div>`).join('')}</div>`).join('');
+modes();bars();start();
+window.__t={P,C,get qs(){return qs}};
+}
+</script>
+</body>
+</html>

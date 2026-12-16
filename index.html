@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lengua castellana · Práctica</title>
+<meta name="claude:search" content="Web de práctica de Lengua castellana que reúne tres ejercicios en pestañas: identificar tiempos verbales, relaciones sintagmáticas (tipos de sintagma, núcleos, complementos) y la oración simple (sujeto, predicado, funciones y clases de oraciones). Se elige una pestaña arriba y se practica con corrección inmediata. Barra superior clara, como un cuaderno de ejercicios de gramática.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#f4f7fb;color:#1d2733;font:16px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(16px,3vw);background:#fff;border-bottom:1px solid #dbe3ee}
+h1{font:700 20px/1.1 Rubik,system-ui,sans-serif;margin:0;color:#1d2733}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid #dbe3ee;color:#5d6b7a;text-decoration:none;font-weight:700;font-size:15px;background:#fff}
+nav a:hover{border-color:#2f63a3;color:#2f63a3}
+nav a[aria-current=page]{background:#e3edf9;border-color:#2f63a3;color:#2f63a3}
+nav a:focus-visible{outline:3px solid #2f63a3;outline-offset:2px}
+.views{flex:1;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+iframe.on{display:block}
+</style>
+</head>
+<body>
+<div class="bar">
+<h1>Lengua castellana</h1>
+<nav id="nav">
+<a href="#verbos">Tiempos verbales</a>
+<a href="#sintagmas">Relaciones sintagmáticas</a>
+<a href="#oracion">Oración simple</a>
+</nav>
+</div>
+<div class="views" id="views"></div>
+<script>
+{
+const P={verbos:['verbos.html','Tiempos verbales'],sintagmas:['sintagmas.html','Relaciones sintagmáticas'],oracion:['oracion.html','Oración simple']};
+const fr={};
+function show(){
+let k=location.hash.slice(1);if(!P[k])k='verbos';
+if(!fr[k]){const f=document.createElement('iframe');f.src=P[k][0];f.title=P[k][1];document.getElementById('views').appendChild(f);fr[k]=f}
+for(const n in fr)fr[n].classList.toggle('on',n===k);
+document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>

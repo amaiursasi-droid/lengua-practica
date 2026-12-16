@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiempos verbales</title>
+<meta name="claude:search" content="Juego para practicar cómo identificar el tiempo verbal en castellano. Aparece una forma verbal como cantaríamos y se elige su tiempo y modo entre botones agrupados, sin pistas; la página corrige y muestra por qué. Colores claros, azul y blanco, como una ficha escolar de lengua o un test de conjugación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4fb;--card:#ffffff;--ink:#1d2733;--soft:#5d6b7a;--blue:#2f63a3;--pale:#dde9f7;--hi:#fff3bf;
+--ok:#1f8a55;--okp:#e2f4e9;--bad:#c8364a;--badp:#fde8eb;--line:#d9e3ee}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1{font:700 clamp(30px,5vw,44px)/1.05 Rubik,system-ui,sans-serif;margin:0 0 6px}
+main{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+.sub{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 2px 0 var(--line),0 12px 30px rgba(47,99,163,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:15px}
+.score{font:700 17px Rubik,sans-serif;color:var(--blue)}
+.lv{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.lv button,.tg{font:700 14px "Atkinson Hyperlegible",sans-serif;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer}
+.lv button[aria-pressed=true],.tg[aria-pressed=true]{background:var(--pale);border-color:var(--blue);color:var(--blue)}
+.form{display:inline-block;font:700 clamp(38px,8vw,64px)/1.1 Rubik,sans-serif;margin:22px 0 6px;background:linear-gradient(transparent 55%,var(--hi) 55%);padding:0 6px;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meta{color:var(--soft);font-size:15px}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:14px;border:1.5px solid var(--line)}
+.st.now{border-color:var(--blue);background:#f7faff}
+.n{font:700 22px/1.2 Rubik,sans-serif;color:var(--blue);text-align:center}
+.q{font:700 19px/1.25 Rubik,sans-serif;margin-bottom:10px}
+.st.done .q{margin-bottom:4px;font-size:16px;color:var(--soft)}
+.ans{font-weight:700}
+.ans.ok{color:var(--ok)}.ans.ko{color:var(--bad)}
+.ans s{color:var(--soft);font-weight:400;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.o{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--blue);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.o small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
+.o:hover{background:var(--pale)}
+.nopista .o small{display:none}
+.grp .q{font-size:15px;color:var(--soft);margin:0 0 6px}
+.o.good{background:var(--okp);border-color:var(--ok);color:var(--ok)}.o.good small{color:var(--ok)}
+.o.bad{background:var(--badp);border-color:var(--bad);color:var(--bad)}.o.bad small{color:var(--bad)}
+.sum{margin-top:16px;padding:16px;border-radius:14px;border:1.5px dashed var(--blue);background:#f7faff}
+.sum.ok{background:var(--okp);border-color:var(--ok)}
+.sum.ko{background:var(--badp);border-color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
+.chain span{background:var(--card);border-radius:8px;padding:2px 8px}
+.res{font:700 22px/1.25 Rubik,sans-serif;margin-top:8px}
+.msg{font:700 18px Rubik,sans-serif;margin-bottom:8px}
+.ojo{margin-top:8px;font-size:15px}
+.btn{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--blue);border:1.5px solid var(--blue)}
+.foot{margin-top:16px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>¿Qué tiempo verbal es?</h1>
+<p class="sub">Mira la forma verbal y elige su tiempo.</p>
+<div class="card" id="card">
+<div class="top"><span>Qué formas pueden salir</span><span class="score" id="sc"></span></div>
+<div class="lv" id="lv"></div>
+<div class="form" id="qf"></div>
+<div class="row"><button class="tg" id="hint" aria-pressed="false">Ver infinitivo</button><span id="hv" class="meta"></span></div>
+<ol class="steps" id="steps"></ol>
+<div id="sum" aria-live="polite"></div>
+<div class="row foot"><button class="btn" id="nxt">Siguiente verbo</button></div>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// verbos irregulares: sc=cambio de raíz, yo=1ª pers. presente, pret=raíz fuerte, fut=raíz de futuro, part, imp=tú
+const IRR={
+ser:{pres:['soy','eres','es','somos','sois','son'],pps:['fui','fuiste','fue','fuimos','fuisteis','fueron'],pimp:['era','eras','era','éramos','erais','eran'],spres:['sea','seas','sea','seamos','seáis','sean'],imp:'sé'},
+ir:{pres:['voy','vas','va','vamos','vais','van'],pps:['fui','fuiste','fue','fuimos','fuisteis','fueron'],pimp:['iba','ibas','iba','íbamos','ibais','iban'],spres:['vaya','vayas','vaya','vayamos','vayáis','vayan'],imp:'ve'},
+estar:{pres:['estoy','estás','está','estamos','estáis','están'],pret:'estuv',spres:['esté','estés','esté','estemos','estéis','estén'],imp:'está'},
+haber:{pres:['he','has','ha','hemos','habéis','han'],pret:'hub',fut:'habr',spres:['haya','hayas','haya','hayamos','hayáis','hayan'],imp:'he'},
+tener:{yo:'tengo',sc:'ie',pret:'tuv',fut:'tendr',imp:'ten'},
+hacer:{yo:'hago',pret:'hic',fut:'har',part:'hecho',imp:'haz'},
+poder:{sc:'ue',pret:'pud',fut:'podr'},
+decir:{yo:'digo',sc:'i',pret:'dij',fut:'dir',part:'dicho',imp:'di'},
+querer:{sc:'ie',pret:'quis',fut:'querr'},
+venir:{yo:'vengo',sc:'ie',pret:'vin',fut:'vendr',imp:'ven'},
+poner:{yo:'pongo',pret:'pus',fut:'pondr',part:'puesto',imp:'pon'},
+saber:{yo:'sé',pret:'sup',fut:'sabr',spres:['sepa','sepas','sepa','sepamos','sepáis','sepan']},
+dar:{pres:['doy','das','da','damos','dais','dan'],pps:['di','diste','dio','dimos','disteis','dieron'],spres:['dé','des','dé','demos','deis','den']},
+ver:{yo:'veo',pps:['vi','viste','vio','vimos','visteis','vieron'],pimp:['veía','veías','veía','veíamos','veíais','veían'],part:'visto'},
+salir:{yo:'salgo',fut:'saldr',imp:'sal'},
+traer:{yo:'traigo',pret:'traj'},caer:{yo:'caigo'},
+oír:{pres:['oigo','oyes','oye','oímos','oís','oyen'],yo:'oigo',fut:'oir'},
+andar:{pret:'anduv'},
+conocer:{yo:'conozco'},parecer:{yo:'parezco'},nacer:{yo:'nazco'},crecer:{yo:'crezco'},ofrecer:{yo:'ofrezco'},obedecer:{yo:'obedezco'},agradecer:{yo:'agradezco'},
+conducir:{yo:'conduzco',pret:'conduj'},traducir:{yo:'traduzco',pret:'traduj'},producir:{yo:'produzco',pret:'produj'},
+dormir:{sc:'ue'},morir:{sc:'ue',part:'muerto'},
+pedir:{sc:'i'},servir:{sc:'i'},repetir:{sc:'i'},vestir:{sc:'i'},seguir:{sc:'i'},elegir:{sc:'i'},medir:{sc:'i'},
+sentir:{sc:'ie'},preferir:{sc:'ie'},mentir:{sc:'ie'},divertir:{sc:'ie'},
+pensar:{sc:'ie'},empezar:{sc:'ie'},comenzar:{sc:'ie'},cerrar:{sc:'ie'},despertar:{sc:'ie'},entender:{sc:'ie'},perder:{sc:'ie'},encender:{sc:'ie'},nevar:{sc:'ie'},
+contar:{sc:'ue'},volver:{sc:'ue',part:'vuelto'},mover:{sc:'ue'},encontrar:{sc:'ue'},recordar:{sc:'ue'},costar:{sc:'ue'},almorzar:{sc:'ue'},soñar:{sc:'ue'},volar:{sc:'ue'},llover:{sc:'ue'},jugar:{sc:'ue'},probar:{sc:'ue'},mostrar:{sc:'ue'},devolver:{sc:'ue',part:'devuelto'},
+escribir:{part:'escrito'},describir:{part:'descrito'},abrir:{part:'abierto'},romper:{part:'roto'},descubrir:{part:'descubierto'},cubrir:{part:'cubierto'}};
+const REG='cantar comer vivir hablar bailar saltar caminar estudiar trabajar mirar escuchar llamar llegar buscar tocar pagar ganar lavar nadar viajar comprar cocinar ayudar esperar usar tomar dejar pasar entrar terminar preparar limpiar pintar dibujar cenar desayunar sacar explicar practicar empujar regalar olvidar gritar llorar amar beber correr aprender leer creer vender comprender responder temer meter barrer coser toser coger recoger subir partir recibir decidir permitir existir compartir sufrir cumplir unir discutir escoger construir destruir huir incluir'.split(' ');
+const VERBS=[...new Set([...REG,...Object.keys(IRR)])].sort((a,b)=>a.localeCompare(b,'es'));
+
+const E={pres:{ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']},
+pps:{ar:['é','aste','ó','amos','asteis','aron'],er:['í','iste','ió','imos','isteis','ieron'],ir:['í','iste','ió','imos','isteis','ieron']},
+pimp:{ar:['aba','abas','aba','ábamos','abais','aban'],er:['ía','ías','ía','íamos','íais','ían'],ir:['ía','ías','ía','íamos','íais','ían']},
+spres:{ar:['e','es','e','emos','éis','en'],er:['a','as','a','amos','áis','an'],ir:['a','as','a','amos','áis','an']}};
+const FUT=['é','ás','á','emos','éis','án'],CON=['ía','ías','ía','íamos','íais','ían'];
+const rl=(s,a,b)=>{const i=s.lastIndexOf(a);return i<0?s:s.slice(0,i)+b+s.slice(i+a.length)};
+const strong=(s,t)=>t=='ie'?rl(s,'e','ie'):t=='i'?rl(s,'e','i'):(s.includes('o')?rl(s,'o','ue'):rl(s,'u','ue'));
+const weak=(s,t)=>t=='ue'?rl(s,'o','u'):rl(s,'e','i');
+function fix(s,e,c){
+const f=e[0];
+if(c=='ar'&&(f=='e'||f=='é')){if(/c$/.test(s))return s.slice(0,-1)+'qu'+e;if(/g$/.test(s))return s+'u'+e;if(/z$/.test(s))return s.slice(0,-1)+'c'+e}
+if(c!='ar'&&(f=='a'||f=='o')){if(/gu$/.test(s))return s.slice(0,-1)+e;if(/g$/.test(s))return s.slice(0,-1)+'j'+e}
+return s+e}
+const acc=s=>s.slice(0,-1)+({a:'á',e:'é',i:'í',o:'ó'}[s.slice(-1)]||s.slice(-1));
+const cache={};
+function conj(inf){
+if(cache[inf])return cache[inf];
+const sp=IRR[inf]||{},c=inf.slice(-2).replace('í','i'),st=inf.slice(0,-2);
+const uir=/uir$/.test(inf)&&!/guir$/.test(inf),vst=c!='ar'&&/[aeo]$/.test(st);
+const r={};
+r.pres=sp.pres||E.pres[c].map((e,i)=>{let s=st;const S=[0,1,2,5].includes(i);if(sp.sc&&S)s=strong(st,sp.sc);if(uir&&S)s=st+'y';return i==0&&sp.yo?sp.yo:fix(s,e,c)});
+if(sp.pps)r.pps=sp.pps;
+else if(sp.pret){const b=sp.pret;r.pps=['e','iste','o','imos','isteis',/j$/.test(b)?'eron':'ieron'].map((e,i)=>i==2&&/c$/.test(b)?b.slice(0,-1)+'zo':b+e)}
+else{let en=E.pps[c];if(vst)en=['í','íste','yó','ímos','ísteis','yeron'];else if(uir)en=['í','iste','yó','imos','isteis','yeron'];
+r.pps=en.map((e,i)=>{let s=st;if(c=='ir'&&sp.sc&&(i==2||i==5))s=weak(st,sp.sc);return fix(s,e,c)})}
+r.pimp=sp.pimp||E.pimp[c].map(e=>st+e);
+const fb=sp.fut||inf;r.fut=FUT.map(e=>fb+e);r.cond=CON.map(e=>fb+e);
+if(sp.spres)r.spres=sp.spres;
+else if(sp.yo&&/o$/.test(sp.yo)&&!uir){const y=sp.yo.slice(0,-1);r.spres=E.spres[c].map(e=>y+e)}
+else r.spres=E.spres[c].map((e,i)=>{let s=st;const S=[0,1,2,5].includes(i);if(sp.sc&&S)s=strong(st,sp.sc);else if(sp.sc&&c=='ir')s=weak(st,sp.sc);if(uir)s=st+'y';return fix(s,e,c)});
+const b=r.pps[5].slice(0,-3);
+r.simp=[0,1,2,3,4,5].map(i=>(i==3?acc(b):b)+['ra','ras','ra','ramos','rais','ran'][i]);
+r.simp2=[0,1,2,3,4,5].map(i=>(i==3?acc(b):b)+['se','ses','se','semos','seis','sen'][i]);
+r.sfut=[0,1,2,3,4,5].map(i=>(i==3?acc(b):b)+['re','res','re','remos','reis','ren'][i]);
+r.imp=[null,sp.imp||r.pres[2],r.spres[2],null,inf.slice(0,-1)+'d',r.spres[5]];
+r.part=sp.part||(c=='ar'?st+'ado':vst?st+'ído':st+'ido');
+r.ger=inf=='ir'?'yendo':c=='ar'?st+'ando':(vst||uir)?st+'yendo':((sp.sc&&c=='ir')?weak(st,sp.sc):inf=='poder'?'pud':st)+'iendo';
+r.inf=inf;
+if(inf!='haber'){const h=conj('haber'),p=r.part,m=a=>a.map(x=>x+' '+p);
+r.ppc=m(h.pres);r.plu=m(h.pimp);r.pant=m(h.pps);r.futc=m(h.fut);r.condc=m(h.cond);r.sppc=m(h.spres);r.splu=m(h.simp);r.splu2=m(h.simp2);r.sfutc=m(h.sfut)}
+r.c=c;r.st=st;
+return cache[inf]=r}
+
+// t: [modo, compuesta, nombre, pista]
+const T={pres:['ind',0,'presente','ahora'],pimp:['ind',0,'pretérito imperfecto','-aba, -ía'],pps:['ind',0,'pretérito perfecto simple','-é, -ó'],fut:['ind',0,'futuro simple','-ré, -rá'],cond:['ind',0,'condicional simple','-ría'],
+spres:['sub',0,'presente','vocal cambiada'],simp:['sub',0,'pretérito imperfecto','-ra, -se'],sfut:['sub',0,'futuro simple','-re'],
+imp:['imp',0,'imperativo','es una orden'],
+ppc:['ind',1,'pretérito perfecto compuesto','he, has, han'],plu:['ind',1,'pretérito pluscuamperfecto','había'],pant:['ind',1,'pretérito anterior','hube'],futc:['ind',1,'futuro compuesto','habré'],condc:['ind',1,'condicional compuesto','habría'],
+sppc:['sub',1,'pretérito perfecto compuesto','haya'],splu:['sub',1,'pretérito pluscuamperfecto','hubiera, hubiese'],sfutc:['sub',1,'futuro compuesto','hubiere'],
+inf:['np',0,'infinitivo','-ar, -er, -ir'],ger:['np',0,'gerundio','-ando, -iendo'],part:['np',0,'participio','-ado, -ido']};
+const MODE={ind:'indicativo',sub:'subjuntivo',imp:'imperativo',np:'forma no personal'};
+const PS=['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'],PSI=['','tú','usted','','vosotros','ustedes'];
+const IDX=new Map();
+for(const v of VERBS){const r=conj(v);for(const t in T){const a=r[t];if(!a)continue;
+if(typeof a=='string'){(IDX.get(a)||IDX.set(a,[]).get(a)).push({v,t,p:-1});continue}
+[a,r[t+'2']].forEach(arr=>arr&&arr.forEach((f,p)=>{if(f)(IDX.get(f)||IDX.set(f,[]).get(f)).push({v,t,p})}))}}
+
+const LV=[['is','Indicativo simple',['pres','pimp','pps','fut','cond']],['ic','Indicativo compuesto',['ppc','plu','pant','futc','condc']],['ss','Subjuntivo simple',['spres','simp','sfut']],['sc','Subjuntivo compuesto',['sppc','splu','sfutc']],['im','Imperativo',['imp']],['np','No personales',['inf','ger','part']]];
+let S={ok:0,n:0,lv:LV.map(l=>l[0]),pis:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('tiemposverbales2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tiemposverbales2',JSON.stringify(S))}catch(e){}};
+let cur,C,done;
+const GR=[['Formas no personales',['inf','ger','part']],['Indicativo · simples',['pres','pimp','pps','fut','cond']],['Indicativo · compuestos',['ppc','plu','pant','futc','condc']],['Subjuntivo · simples',['spres','simp','sfut']],['Subjuntivo · compuestos',['sppc','splu','sfutc']],['Imperativo',['imp']]];
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function drawLv(){$('lv').innerHTML=LV.map(([k,n])=>`<button data-k="${k}" aria-pressed="${S.lv.includes(k)}">${n}</button>`).join('')}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+if(S.lv.includes(k)){if(S.lv.length>1)S.lv=S.lv.filter(x=>x!=k)}else S.lv.push(k);save();drawLv();newQ()});
+function newQ(){
+const ts=LV.filter(l=>S.lv.includes(l[0])).flatMap(l=>l[2]);
+const t=pick(ts),v=pick(VERBS.filter(x=>x!='haber')),r=conj(v);
+let f;if(typeof r[t]=='string')f=r[t];else{const ps=t=='imp'?[1,2,4,5]:[0,1,2,3,4,5];const arr=r[t+'2']&&Math.random()<.4?r[t+'2']:r[t];f=arr[pick(ps)]}
+cur={f,v};C=IDX.get(f).filter(o=>o.v==v);done=false;
+$('qf').textContent=f;$('hv').textContent='';$('hint').setAttribute('aria-pressed','false');$('sum').innerHTML='';
+const ts2=new Set(ts);
+$('steps').innerHTML=GR.map(([g,a])=>{const o=a.filter(x=>ts2.has(x));return o.length?`<li class="grp"><div class="q">${g}</div><div class="opts">${o.map(t=>`<button class="o" data-k="${t}">${cap(T[t][2])}</button>`).join('')}</div></li>`:''}).join('');
+$('sc').textContent=`Aciertos: ${S.ok} de ${S.n}`;
+}
+const OJO={'pimp|cond':'Ojo: comía (imperfecto) ≠ comería (condicional). Busca la r del infinitivo.','simp|sfut':'Ojo: saliera (imperfecto) ≠ saliere (futuro).'};
+$('steps').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||done)return;done=true;
+const k=b.dataset.k,good=C.filter(o=>o.t==k),ok=good.length>0;
+S.n++;if(ok)S.ok++;save();
+const okT=new Set(C.map(o=>o.t));
+document.querySelectorAll('#steps .o').forEach(x=>{if(okT.has(x.dataset.k))x.classList.add('good');else if(x==b)x.classList.add('bad')});
+const o=(ok?good:C)[0],t=T[o.t],np=t[0]=='np',same=C.filter(x=>x.t==o.t);
+const who=np?'sin persona':o.t=='imp'?PSI[o.p]:same.map(x=>PS[x.p]).filter((x,i,a)=>a.indexOf(x)==i).join(' o ');
+const end=t[1]?cur.f.split(' ')[0]:t[3];
+const chain=np?[cur.f,end]:[cur.f,who,t[1]?'2 palabras':'1 palabra',{ind:'«Yo sé que»',sub:'«Ojalá que»',imp:'orden'}[t[0]]].concat(o.t=='imp'?[]:[end]);
+const res=np?`forma no personal · ${t[2]}`:o.t=='imp'?'imperativo':`${MODE[t[0]]} · ${t[2]}`;
+const ojo=ok?'':(OJO[k+'|'+o.t]||OJO[o.t+'|'+k]||(o.t=='imp'&&T[k][0]=='np'?'Ojo: el imperativo sí tiene persona, así que no es forma no personal.':''));
+$('sum').innerHTML=`<div class="sum ${ok?'ok':'ko'}"><div class="msg" style="color:var(--${ok?'ok':'bad'})">${ok?'¡Correcto!':'¡Casi!'}</div><div class="res">${esc(cur.f)} = ${res}</div><div class="chain" style="margin-top:6px">${chain.map(x=>`<span>${esc(x)}</span>`).join(' → ')}</div>${okT.size>1?'<div class="ojo">Esta forma vale para más de un tiempo: todos están en verde.</div>':''}${ojo?`<div class="ojo">${ojo}</div>`:''}</div>`;
+$('sc').textContent=`Aciertos: ${S.ok} de ${S.n}`;
+});
+$('nxt').addEventListener('click',newQ);
+$('hint').addEventListener('click',()=>{const on=$('hint').getAttribute('aria-pressed')!='true';$('hint').setAttribute('aria-pressed',on);$('hv').textContent=on?'Infinitivo: '+cur.v:''});
+drawLv();newQ();
+}
+</script>
+</body>
+</html>
