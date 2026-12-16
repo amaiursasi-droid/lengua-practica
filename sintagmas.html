@@ -478,7 +478,9 @@ function answer(v){
   let y;
   if(c==='nuc'){const w=x[0].split(' ')[v],cat=x[3].split(' ')[v];y=(NOT[cat]||(w=>`«${w}» forma parte de un complemento, no es la palabra central.`))(w)}
   else{y='Recuerda: '+DEF[v];
-   if(c==='tipo'){const k=nucIdx(x[3],x[1]);y+=' Aquí la palabra central, «'+x[0].split(' ')[k]+'», es '+(x[1]==='SPrep'?'una preposición seguida de su término':'un '+CN[x[3].split(' ')[k]])+'.'}
+   if(c==='tipo'){const k=nucIdx(x[3],x[1]);y+=' Aquí la palabra central, «'+x[0].split(' ')[k]+'», es '+(x[1]==='SPrep'?'una preposición seguida de su término':'un '+CN[x[3].split(' ')[k]])+'.'
+   const cc={SN:'sust',SAdj:'adj',SAdv:'adv',SPrep:'prep'}[v],ws=x[0].split(' '),cs=x[3].split(' '),j=cs.findIndex((t,q)=>t===cc&&q!==k);
+   if(j>=0&&NOT[cc])y+=' Es verdad que '+NOT[cc](ws[j]).replace(/^«/,'«')+' Por eso no decide el tipo de sintagma: lo decide el núcleo.'}
   }
   h+='<p class="you"><b>Has elegido '+esc(c==='nuc'?'«'+x[0].split(' ')[v]+'»':lab(v))+'.</b> '+esc(y)+'</p>';
   if(c!=='nuc'&&c!=='tipo')h+='<p><b>La correcta es '+esc(lab(x[1]))+'.</b> '+esc(DEF[x[1]].charAt(0).toUpperCase()+DEF[x[1]].slice(1))+'</p>';

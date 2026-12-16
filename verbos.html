@@ -57,7 +57,7 @@ main{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
 .chain span{background:var(--card);border-radius:8px;padding:2px 8px}
 .res{font:700 22px/1.25 Rubik,sans-serif;margin-top:8px}
 .msg{font:700 18px Rubik,sans-serif;margin-bottom:8px}
-.ojo{margin-top:8px;font-size:15px}
+.ojo{margin:8px 0 0;font-size:16px;max-width:none}
 .btn{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
 .btn.alt{background:var(--card);color:var(--blue);border:1.5px solid var(--blue)}
 .foot{margin-top:16px}
@@ -192,6 +192,33 @@ const ts2=new Set(ts);
 $('steps').innerHTML=GR.map(([g,a])=>{const o=a.filter(x=>ts2.has(x));return o.length?`<li class="grp"><div class="q">${g}</div><div class="opts">${o.map(t=>`<button class="o" data-k="${t}">${cap(T[t][2])}</button>`).join('')}</div></li>`:''}).join('');
 $('sc').textContent=`Aciertos: ${S.ok} de ${S.n}`;
 }
+const RULE={pres:'habla del ahora o de siempre. Termina en -o, -as, -a, -amos, -áis, -an (o -es, -e, -emos, -éis, -en).',
+pimp:'es un pasado que duraba o se repetía. Raíz + -aba (verbos en -ar) o raíz + -ía (verbos en -er, -ir), sin la r del infinitivo.',
+pps:'es un pasado terminado («ayer…»). Termina en -é, -aste, -ó, -amos, -asteis, -aron o en -í, -iste, -ió, -imos, -isteis, -ieron.',
+fut:'es el infinitivo entero + -é, -ás, -á, -emos, -éis, -án, con tilde al final.',
+cond:'es el infinitivo entero + -ía, -ías, -ía, -íamos, -íais, -ían. Fíjate en la r del infinitivo.',
+spres:'suena bien con «Ojalá que…» y tiene la vocal cambiada: los verbos en -ar toman -e (cante) y los de -er/-ir toman -a (coma).',
+simp:'suena bien con «Ojalá que…» y termina en -ra o -se (cantara, cantase), sin tilde al final.',
+sfut:'suena bien con «Ojalá que…» y termina en -re (cantare, comiere). Casi no se usa hoy.',
+imp:'es una orden (¡canta!, ¡comed!). Solo tiene las formas de tú, usted, vosotros y ustedes.',
+ppc:'es haber en presente (he, has, ha, hemos, habéis, han) + participio.',plu:'es haber en imperfecto (había, habías…) + participio.',pant:'es haber en pretérito perfecto simple (hube, hubiste…) + participio.',
+futc:'es haber en futuro (habré, habrás…) + participio.',condc:'es haber en condicional (habría, habrías…) + participio.',
+sppc:'es haya, hayas… + participio.',splu:'es hubiera o hubiese… + participio.',sfutc:'es hubiere, hubieres… + participio.',
+inf:'es el nombre del verbo: acaba en -ar, -er o -ir y no dice quién ni cuándo.',ger:'acaba en -ando o -iendo y no dice quién lo hace.',part:'acaba en -ado o -ido (o es irregular: hecho, dicho, visto) y no dice quién lo hace.'};
+const tname=t=>T[t][0]=='np'?T[t][2]:t=='imp'?'imperativo':`${T[t][2]} de ${MODE[T[t][0]]}`;
+function asIf(v,t,p){const r=conj(v),a=r[t];if(!a)return'';if(typeof a=='string')return a;let q=p;if(q<0)q=2;if(t=='imp'&&!a[q])q=1;return a[q]||''}
+function mark(o){const r=conj(o.v),t=T[o.t];if(t[1])return cur.f.split(' ')[0];if(t[0]=='np'||o.t=='imp')return'';const b=(o.t=='fut'||o.t=='cond')?o.v:r.st;return cur.f.startsWith(b)&&cur.f.length>b.length?'-'+cur.f.slice(b.length):''}
+function explain(k,o){
+const a=T[k],g=T[o.t],out=[];
+const alt=asIf(cur.v,k,o.p);
+out.push(`<b>Has elegido ${tname(k)}.</b> ${a[0]=='np'?'Esa forma':a[0]=='imp'?'El imperativo':'Ese tiempo'} ${RULE[k]}`+(alt&&alt!=cur.f?` Con el verbo ${esc(cur.v)} sería «<b>${esc(alt)}</b>», no «${esc(cur.f)}».`:''));
+const m=mark(o);
+out.push(`<b>La correcta es ${tname(o.t)}:</b> ${RULE[o.t]}`+(m?` En «${esc(cur.f)}» la pista es «<b>${esc(m)}</b>».`:''));
+const two=cur.f.includes(' ');
+if((a[0]=='np')!=(g[0]=='np'))out.push(g[0]=='np'?'<b>Paso 1:</b> esta forma no dice quién hace la acción, así que es una forma no personal.':`<b>Paso 1:</b> «${esc(cur.f)}» sí dice quién lo hace (${o.t=='imp'?PSI[o.p]:PS[o.p]}), así que es una forma personal.`);
+else if(a[1]!=g[1])out.push(two?`<b>Paso 2:</b> son dos palabras, haber + participio, así que es un tiempo compuesto.`:`<b>Paso 2:</b> es una sola palabra, así que es un tiempo simple.`);
+else if(a[0]!=g[0]&&g[0]!='np')out.push(g[0]=='ind'?`<b>Paso 3:</b> «Yo sé que ${esc(cur.f)}» suena bien, así que es indicativo.`:g[0]=='sub'?`<b>Paso 3:</b> «Ojalá que ${esc(cur.f)}» suena bien, así que es subjuntivo.`:`<b>Paso 3:</b> «¡${esc(cur.f)}!» es una orden, así que es imperativo.`);
+return out.map(x=>`<p class="ojo">${x}</p>`).join('')}
 const OJO={'pimp|cond':'Ojo: comía (imperfecto) ≠ comería (condicional). Busca la r del infinitivo.','simp|sfut':'Ojo: saliera (imperfecto) ≠ saliere (futuro).'};
 $('steps').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||done)return;done=true;
 const k=b.dataset.k,good=C.filter(o=>o.t==k),ok=good.length>0;
@@ -204,7 +231,7 @@ const end=t[1]?cur.f.split(' ')[0]:t[3];
 const chain=np?[cur.f,end]:[cur.f,who,t[1]?'2 palabras':'1 palabra',{ind:'«Yo sé que»',sub:'«Ojalá que»',imp:'orden'}[t[0]]].concat(o.t=='imp'?[]:[end]);
 const res=np?`forma no personal · ${t[2]}`:o.t=='imp'?'imperativo':`${MODE[t[0]]} · ${t[2]}`;
 const ojo=ok?'':(OJO[k+'|'+o.t]||OJO[o.t+'|'+k]||(o.t=='imp'&&T[k][0]=='np'?'Ojo: el imperativo sí tiene persona, así que no es forma no personal.':''));
-$('sum').innerHTML=`<div class="sum ${ok?'ok':'ko'}"><div class="msg" style="color:var(--${ok?'ok':'bad'})">${ok?'¡Correcto!':'¡Casi!'}</div><div class="res">${esc(cur.f)} = ${res}</div><div class="chain" style="margin-top:6px">${chain.map(x=>`<span>${esc(x)}</span>`).join(' → ')}</div>${okT.size>1?'<div class="ojo">Esta forma vale para más de un tiempo: todos están en verde.</div>':''}${ojo?`<div class="ojo">${ojo}</div>`:''}</div>`;
+$('sum').innerHTML=`<div class="sum ${ok?'ok':'ko'}"><div class="msg" style="color:var(--${ok?'ok':'bad'})">${ok?'¡Correcto!':'¡Casi!'}</div><div class="res">${esc(cur.f)} = ${res}</div><div class="chain" style="margin-top:6px">${chain.map(x=>`<span>${esc(x)}</span>`).join(' → ')}</div>${okT.size>1?'<div class="ojo">Esta forma vale para más de un tiempo: todos están en verde.</div>':''}${ok?'':explain(k,o)}${ojo?`<div class="ojo"><b>${ojo}</b></div>`:''}</div>`;
 $('sc').textContent=`Aciertos: ${S.ok} de ${S.n}`;
 });
 $('nxt').addEventListener('click',newQ);
