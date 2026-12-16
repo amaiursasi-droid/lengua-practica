@@ -71,6 +71,10 @@ main{margin-top:calc(-1 * clamp(110px,13vw,150px))}
 .fb p{margin:10px 0 0}
 .fb .tip{border-left:4px solid var(--acc);padding-left:12px}
 .fb .you{border-left:4px solid var(--ko);padding-left:12px}
+.map{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.map .mt{width:100%;font-weight:700}
+.mw{display:grid;gap:2px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;max-width:100%}
+.mw b{font:500 19px Lexend,sans-serif}.mw small{color:var(--soft);font-size:13px}.mw span{font-size:15px}
+.mw.nu{border-color:var(--acc);box-shadow:inset 0 -4px 0 var(--acc)}
 .kid{margin-top:12px;background:var(--card);border-radius:12px;padding:14px 16px}
 .kid ol{margin:8px 0 0;padding-left:22px}
 .kid li{margin:6px 0}
@@ -357,12 +361,12 @@ function kid(c,x,v){
  if(c==='tipo'){
   const k=nucIdx(x[3],x[1]),nw=ws[k],cat=cs[k];
   const A=x[1]==='SPrep'
-   ?[`El grupo empieza por ${q(nw)}. ${q(nw)} es una preposición: ${KC.prep[1]}.`,
+   ?[`El grupo empieza por ${q(nw)}. ${q(nw)} es una preposición: ${KC.prep[1].replace(/…$/,'')}.`,
      `Detrás va lo que la completa: ${q(ws.slice(k+1).join(' '))}. Las dos partes van siempre juntas.`,
      `Cuando el grupo empieza por una preposición que manda en todo → <b>sintagma preposicional</b>.`]
    :[`Busca la palabra más importante del grupo. Se llama <b>núcleo</b>. Truco: es la que no puedes quitar.`,
      `En ${q(ws.join(' '))} la palabra más importante es ${q(nw)}.`,
-     `${q(nw)} es ${KC[cat][0]}: ${KC[cat][1]}.`,
+     `${q(nw)} es ${KC[cat][0]}: ${KC[cat][1].replace(/…$/,'')}.`,
      `Si la palabra más importante es ${KC[cat][0]} → <b>${T[x[1]].n.toLowerCase()}</b>.`];
   const nd=NEED[v],j=cs.findIndex((t,i)=>t===nd[1]&&i!==k);
   let B=`Para que fuera ${T[v].n.toLowerCase()}, la palabra más importante tendría que ser ${nd[0]}.`;
@@ -380,7 +384,7 @@ function kid(c,x,v){
   else if(cs.slice(0,v).some(t=>t==='prep'||t==='contr'))why=`${q(w)} está detrás de una preposición: forma parte de un trocito que solo completa a ${q(nw)}.`;
   else why=`${q(w)} solo acompaña a ${q(nw)}.`;
   return kSteps('Vamos paso a paso:',[
-   `Has tocado ${q(w)}. ${q(w)} es ${KC[cat]?KC[cat][0]:'una palabra'}${KC[cat]?': '+KC[cat][1]:''}.`,why,
+   `Has tocado ${q(w)}. ${q(w)} es ${KC[cat]?KC[cat][0]:'una palabra'}${KC[cat]?': '+KC[cat][1].replace(/…$/,''):''}.`,why,
    `La palabra más importante es ${q(nw)}, que es ${KC[ncat][0]}. ${ncat==='prep'?'El grupo empieza por ella y manda en todo lo demás.':'Si la quitas, el grupo ya no se entiende.'}`,
    `Truco: tapa con el dedo cada palabra, una a una. La que no puedes tapar sin que el grupo pierda su sentido es el núcleo.`]);
  }
@@ -410,6 +414,50 @@ function kid(c,x,v){
  }
  return '';
 }
+
+// ===== Mapa palabra por palabra, ejemplo resuelto y repetición =====
+function jobs(ws,cs,k,ty){
+ const nw=ws[k],out=[];let i=0;
+ while(i<ws.length){
+  if(i===k){out.push([ws[i],KC[cs[i]]?KC[cs[i]][0]:'',cs[i]==='prep'?'★ la palabra que manda: el grupo empieza por ella':'★ la palabra importante (núcleo)',1]);i++;continue}
+  if(i<k){const t=cs[i];out.push([ws[i],KC[t]?KC[t][0]:'',t==='det'?`presenta a «${nw}»`:t==='adv'?`dice cuánto o cómo de «${ws[k]}»`:`acompaña a «${nw}»`,0]);i++;continue}
+  // detrás del núcleo: se agrupa el resto
+  const rest=ws.slice(i).join(' '),t=cs[i];
+  let job;
+  if(cs[k]==='prep')job=`completa a «${nw}» (es su término)`;
+  else if(t==='prep'||t==='contr')job=`completa a «${nw}»: le añade información`;
+  else if(t==='conj')job=`termina la comparación`;
+  else if(t==='adj')job=`dice cómo es «${nw}»`;
+  else if(t==='adv'&&cs[i+1]==='adj')job=`dice cómo es «${nw}»`;
+  else if(t==='sust')job=`dice cuál es «${nw}»`;
+  else job=`acompaña a «${nw}»`;
+  out.push([rest,ws.length-i>1?'un grupo de palabras':(KC[t]?KC[t][0]:''),job,0]);break;
+ }
+ return out}
+function wmap(p,t,k,ty,me){
+ const ws=p.split(' '),cs=t.split(' ');
+ return '<div class="map"><div class="mt">Qué hace cada palabra:</div>'+jobs(ws,cs,k,ty).map(([w,c,j,n])=>`<div class="mw${n?' nu':''}"><b>${esc(w)}</b><small>${esc(c)}</small><span>→ ${esc(j)}</span></div>`).join('')+'</div>'}
+const EXS={SN:['el perro de Luis','perro','un nombre','sintagma nominal'],SAdj:['muy cansado','cansado','un adjetivo','sintagma adjetival'],SAdv:['muy cerca de casa','cerca','un adverbio','sintagma adverbial'],SPrep:['desde la ventana','desde','una preposición','sintagma preposicional'],
+Determinante:['[el] perro','«el» va delante del nombre «perro» y lo presenta → determinante'],Modificador:['[muy] cansado','«muy» va delante del adjetivo «cansado» y dice cuánto → modificador'],Complemento:['cerca [de casa]','«de casa» va detrás de «cerca» y le añade información → complemento'],'Núcleo':['muy [cerca] de casa','«cerca» es la palabra importante, la que no se puede quitar → núcleo'],'Término':['desde [la ventana]','«la ventana» va justo detrás de la preposición «desde» y la completa → término'],
+arg:['Tengo miedo [a la oscuridad].','Si lo quitas, «Tengo miedo.» se queda corto: ¿miedo a qué? → argumental'],adj:['Tomamos un café [por la tarde].','Si lo quitas, «Tomamos un café.» se entiende igual → adjunto']};
+function similar(c,x){
+ let e=EXS[x[1]],h;
+ if(!e)return'';
+ const ET={SN:['desde [la ventana]','ventana','un nombre'],SAdj:['por [listo]','listo','un adjetivo'],SAdv:['hasta [pronto]','pronto','un adverbio'],SPrep:['de [entre los árboles]','entre','otra preposición']};
+ if(c==='ter'){const f=ET[x[1]];return `<p class="tip"><b>Mira otro ejemplo igual, ya resuelto:</b> ${mk(f[0])} → tapa la preposición y queda la parte marcada. Su palabra importante es «${f[1]}», que es ${f[2]} → <b>${x[1]}</b>.</p>`}
+ if(c==='tipo')h=`«${e[0]}» → la palabra importante es «${e[1]}», que es ${e[2]} → <b>${e[3]}</b>.`;
+ else if(c==='nuc')return'';
+ else h=`${mk(e[0])} → ${esc(e[1])}.`;
+ return `<p class="tip"><b>Mira otro ejemplo igual, ya resuelto:</b> ${h}</p>`}
+function again(c,x){
+ let y;
+ for(let n=0;n<60;n++){
+  const z=(c==='arg'||!GEN)?pick(D[c]):(Math.random()<.5?genQ(c):pick(D[c]));
+  if(z[0]===x[0])continue;
+  if(c==='nuc'||String(z[1])===String(x[1])){y=z;break}
+ }
+ y=y||pick(D[c].filter(z=>z[0]!==x[0]));
+ const r=[c,y];r.re=1;return r}
 function bd(p,t,n,me){const w=p.split(' '),c=t.split(' ');return '<div class="bd">'+w.map((x,k)=>`<span class="${k===n?'nu':k===me?'me':''}">${esc(x)}<small>${k===n?'núcleo · ':''}${CN[c[k]]}</small></span>`).join('')+'</div>'}
 const lab=o=>T[o]?T[o].n+' ('+o+')':(LAB[o]||o);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -532,7 +580,7 @@ function draw(){
  }
  q.innerHTML=`<div class="meta"><span>Pregunta ${i+1} de ${qs.length}</span><span>Aciertos: <b>${score}</b></span></div>
  <div class="prog"><i style="width:${i/qs.length*100}%"></i></div>
- <span class="cat">${CATS[c].n}</span>
+ <span class="cat">${CATS[c].n}</span>${qs[i].re?' <span class="cat" style="background:var(--acc);color:#121633">Otra parecida para practicar</span>':''}
  <div class="ask">${CATS[c].ask}</div>${body}
  <div class="fb" id="fb"></div>
  <div class="next hid" id="nx"><button class="btn" id="nb">${i+1<qs.length?'Siguiente':'Ver resultado'}</button></div>`;
@@ -549,10 +597,10 @@ function answer(v){
  }
  const right=c==='nuc'?'«'+x[0].split(' ')[x[1]]+'»':lab(x[1]);
  let h=ok?'<b class="r">¡Correcto!</b>':'<b class="x">No es así.</b> La respuesta correcta es <b>'+esc(right)+'</b>.';
- if(c==='tipo')h+=bd(x[0],x[3],nucIdx(x[3],x[1]));
- if(c==='nuc')h+=bd(x[0],x[3],x[1],ok?-1:+v);
+ if(c==='tipo')h+=wmap(x[0],x[3],nucIdx(x[3],x[1]),x[1]);
+ if(c==='nuc')h+=wmap(x[0],x[3],x[1],null,ok?-1:+v);
  if(ok)h+='<p><b>Por qué:</b> '+esc(x[2])+'</p>';
- if(!ok)h+=kid(c,x,v);
+ if(!ok){h+=kid(c,x,v)+similar(c,x);qs.splice(i+1,0,again(c,x))}
  $('fb').innerHTML=h;
  $('fb').classList.add('show');$('nx').classList.remove('hid');$('nb').focus();
 }
