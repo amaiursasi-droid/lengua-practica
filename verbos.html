@@ -62,6 +62,7 @@ main{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
 .btn.alt{background:var(--card);color:var(--blue);border:1.5px solid var(--blue)}
 .foot{margin-top:16px}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#card{scroll-margin-top:12px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Tiempos verbales: ejercicios para identificar el tiempo y modo del verbo", "description": "Ejercicios interactivos para identificar tiempos verbales en castellano: presente, pretéritos, futuro y condicional en indicativo y subjuntivo, con corrección inmediata.", "url": "https://amaiursasi-droid.github.io/lengua-practica/verbos.html", "inLanguage": "es", "learningResourceType": "Ejercicio", "isAccessibleForFree": true}</script>
 </head>
@@ -234,7 +235,7 @@ const ojo=ok?'':(OJO[k+'|'+o.t]||OJO[o.t+'|'+k]||(o.t=='imp'&&T[k][0]=='np'?'Ojo
 $('sum').innerHTML=`<div class="sum ${ok?'ok':'ko'}"><div class="msg" style="color:var(--${ok?'ok':'bad'})">${ok?'¡Correcto!':'¡Casi!'}</div><div class="res">${esc(cur.f)} = ${res}</div><div class="chain" style="margin-top:6px">${chain.map(x=>`<span>${esc(x)}</span>`).join(' → ')}</div>${okT.size>1?'<div class="ojo">Esta forma vale para más de un tiempo: todos están en verde.</div>':''}${ok?'':explain(k,o)}${ojo?`<div class="ojo"><b>${ojo}</b></div>`:''}</div>`;
 $('sc').textContent=`Aciertos: ${S.ok} de ${S.n}`;
 });
-$('nxt').addEventListener('click',newQ);
+$('nxt').addEventListener('click',()=>{newQ();const f=$('card');if(f.getBoundingClientRect().top<0)f.scrollIntoView({behavior:'smooth',block:'start'})});
 $('hint').addEventListener('click',()=>{const on=$('hint').getAttribute('aria-pressed')!='true';$('hint').setAttribute('aria-pressed',on);$('hv').textContent=on?'Infinitivo: '+cur.v:''});
 drawLv();newQ();
 }
