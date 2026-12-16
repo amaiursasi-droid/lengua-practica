@@ -415,6 +415,69 @@ function kid(c,x,v){
  return '';
 }
 
+// ===== Por qué el núcleo es «el que manda»: comprobaciones con la propia frase =====
+const DPL={el:'los',la:'las',un:'unos',una:'unas',este:'estos',esta:'estas',ese:'esos',esa:'esas',aquel:'aquellos',aquella:'aquellas',mi:'mis',tu:'tus',su:'sus',nuestro:'nuestros',nuestra:'nuestras',vuestro:'vuestros',vuestra:'vuestras'};
+const DSG=Object.fromEntries(Object.entries(DPL).map(([a,b])=>[b,a]));
+const capAs=(w,m)=>m[0]===m[0].toUpperCase()&&m[0]!==m[0].toLowerCase()?w[0].toUpperCase()+w.slice(1):w;
+const NOAC={'á':'a','é':'e','í':'i','ó':'o','ú':'u'};
+function plur(w){const l=w.toLowerCase();
+ if(/[aeiouáéó]$/.test(l))return w+'s';
+ if(/[áéíóú][ns]$/.test(l))return w.slice(0,-2)+NOAC[l.slice(-2,-1)]+l.slice(-1)+'es';
+ if(/z$/.test(l))return w.slice(0,-1)+'ces';
+ if(/s$/.test(l))return null;
+ if(/[lnrdj]$/.test(l))return w+'es';
+ return null}
+function sing(w){const l=w.toLowerCase();
+ if(/[aeiou]s$/.test(l)&&!/[lnrdzj]es$/.test(l))return w.slice(0,-1);
+ return null}
+function agree(ws,cs,k){
+ // Solo grupos sencillos: determinante + nombre (+ adjetivos), con lo de detrás empezando por preposición o nada
+ const d=k-1;if(d<0||cs[d]!=='det'||d!==0)return null;
+ const dl=ws[d].toLowerCase(),toPl=!!DPL[dl],toSg=!!DSG[dl];if(!toPl&&!toSg)return null;
+ const f=toPl?plur:sing,out=ws.slice();
+ out[d]=capAs(toPl?DPL[dl]:DSG[dl],ws[d]);
+ const n=f(ws[k]);if(!n)return null;out[k]=n;
+ let i=k+1,ch=[];
+ while(i<ws.length&&(cs[i]==='adj'||(cs[i]==='adv'&&cs[i+1]==='adj'))){if(cs[i]==='adj'){const a=f(ws[i]);if(!a)return null;out[i]=a;ch.push(i)}i++}
+ if(i<ws.length&&!['prep','contr'].includes(cs[i]))return null;
+ return {txt:out.slice(0,i).join(' ')+(i<ws.length?' '+ws.slice(i).join(' '):''),pl:toPl,det:out[d],adj:ch.map(j=>out[j])}}
+function asks(ws,cs,k){
+ const nw=ws[k],L=[];
+ for(let i=0;i<k;i++){
+  if(cs[i]==='det')L.push(`«${ws[i]}» responde a <i>${/^(mi|tu|su|nuestr|vuestr)/i.test(ws[i])?'¿de quién es '+(cs[k]==='sust'?'el ':'')+nw+'?':'¿qué '+nw+'?'}</i> → ${q(ws[i]+' '+nw)}`);
+  else if(cs[i]==='adv')L.push(`«${ws[i]}» responde a <i>¿cuánto de ${nw}?</i> o <i>¿cómo de ${nw}?</i> → ${q(ws.slice(i,k+1).join(' '))}`);
+ }
+ const i=k+1;if(i>=ws.length)return L;
+ const r=ws.slice(i).join(' '),t=cs[i];
+ if(t==='prep'||t==='contr'){const p={del:'de',al:'a'}[ws[i]]||ws[i];L.push(`${q(r)} responde a <i>¿${nw} ${p} qué?</i> → ${q(nw+' '+r)}`)}
+ else if(t==='adj'||(t==='adv'&&cs[i+1]==='adj'))L.push(`${q(r)} responde a <i>¿cómo es?</i> → ${q(nw+' '+r)}`);
+ else if(t==='sust')L.push(`${q(r)} responde a <i>¿qué ${nw}?, ¿cuál?</i> → ${q(nw+' '+r)}`);
+ else if(t==='conj')L.push(`${q(r)} responde a <i>¿${nw} comparado con qué?</i>`);
+ return L}
+function proof(p,t,k){
+ const ws=p.split(' '),cs=t.split(' '),nw=ws[k],L=[];
+ const T0=`¿Por qué ${q(nw)} es la que manda? Compruébalo tú:`;
+ if(ws.length===1)return kSteps(T0,[`Aquí el grupo tiene una sola palabra, ${q(nw)}. Si la quitas, no queda nada: ella sola es todo el grupo. Por eso manda.`]);
+ const sin=ws.filter((_,i)=>i!==k).join(' ');
+ if(cs[k]==='prep'){
+  const pre=ws.slice(0,k).join(' '),term=ws.slice(k+1).join(' '),t1=cs[k+1];
+  const P=t1==='adv'?['desde','para','hasta']:t1==='adj'?['de','por']:['det','sust','pron'].includes(t1)?['hacia','hasta','para','desde','sin','por']:[];
+  const alt=P.filter(x=>x!==nw.toLowerCase()).slice(0,3);
+  L.push(`<b>Prueba 1, cámbiala:</b> pon otra preposición en lugar de ${q(nw)}. `+(alt.length?alt.map(a=>q((pre?pre+' ':'')+a+' '+term)).join(', ')+`… ¿Ves? Con cada una el grupo quiere decir algo distinto, y eso que ${q(term)} no ha cambiado. Quien decide el significado es ${q(nw)}.`:`El significado de todo el grupo cambiaría, aunque ${q(term)} siguiera igual.`));
+  L.push(`<b>Prueba 2, quítala:</b> queda ${q(sin)}. Ya no sabemos qué pasa con ${q(term)}: ¿${alt[0]||'desde'}? ¿${alt[1]||'hacia'}? Falta la palabra que lo explica.`);
+  L.push(`<b>Prueba 3, ¿dónde está?</b> ${q(nw)} va delante y abre el grupo. Todo lo que va detrás, ${q(term)}, está ahí para completarla. Es como una puerta: primero la puerta y luego lo que hay dentro.`);
+  L.push(`Conclusión: ${q(nw)} abre el grupo y decide qué significa → es la que manda.`);
+  return kSteps(T0,L)}
+ L.push(`<b>Prueba 1, quítala:</b> si quitas ${q(nw)}, queda ${q(sin)}. ¿A que se queda raro o cojo? Falta lo principal: ya no sabemos de qué estamos hablando.`);
+ const keep=ws.filter((_,i)=>i===k||(i<k&&cs[i]==='det'&&cs[k]==='sust')).join(' ');
+ L.push(`<b>Prueba 2, deja solo a ${q(nw)}:</b> ${q(keep)}. Se sigue entendiendo la idea principal. Los demás se pueden quitar; ${q(nw)}, no.`);
+ const A=asks(ws,cs,k);
+ if(A.length)L.push(`<b>Prueba 3, haz preguntas:</b> todas las demás palabras responden a una pregunta sobre ${q(nw)}:<br>`+A.map(a=>'• '+a).join('<br>')+`<br>Todas hablan de ${q(nw)}: trabajan para ella.`);
+ if(cs[k]==='sust'){const g=agree(ws,cs,k);
+  if(g)L.push(`<b>Prueba 4, cámbiala de número:</b> pon ${q(nw)} en ${g.pl?'plural':'singular'} y mira qué pasa: ${q(g.txt)}. ${q(ws[0])} se convierte en ${q(g.det)}${g.adj.length?' y '+g.adj.map(a=>q(a)).join(', ')+' también cambia':''} para ir a juego con ella. Como en un equipo, los demás siguen a su capitana.`)}
+ L.push(`Conclusión: ${q(nw)} no se puede quitar y las demás palabras están a su servicio → es la que manda (el núcleo).`);
+ return kSteps(T0,L)}
+
 // ===== Mapa palabra por palabra, ejemplo resuelto y repetición =====
 function jobs(ws,cs,k,ty){
  const nw=ws[k],out=[];let i=0;
@@ -597,8 +660,8 @@ function answer(v){
  }
  const right=c==='nuc'?'«'+x[0].split(' ')[x[1]]+'»':lab(x[1]);
  let h=ok?'<b class="r">¡Correcto!</b>':'<b class="x">No es así.</b> La respuesta correcta es <b>'+esc(right)+'</b>.';
- if(c==='tipo')h+=wmap(x[0],x[3],nucIdx(x[3],x[1]),x[1]);
- if(c==='nuc')h+=wmap(x[0],x[3],x[1],null,ok?-1:+v);
+ if(c==='tipo')h+=wmap(x[0],x[3],nucIdx(x[3],x[1]),x[1])+proof(x[0],x[3],nucIdx(x[3],x[1]));
+ if(c==='nuc')h+=wmap(x[0],x[3],x[1],null,ok?-1:+v)+proof(x[0],x[3],x[1]);
  if(ok)h+='<p><b>Por qué:</b> '+esc(x[2])+'</p>';
  if(!ok){h+=kid(c,x,v)+similar(c,x);qs.splice(i+1,0,again(c,x))}
  $('fb').innerHTML=h;
